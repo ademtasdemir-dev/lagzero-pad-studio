@@ -67,7 +67,7 @@ namespace PadStudio
             LangBox.SelectedIndex = Array.IndexOf(L.Codes, C.Lang);
             if (!App.TestMode) CAuto.IsChecked = App.AutoStart; COsd.IsChecked = C.Osd; CSwitch.IsChecked = C.AutoSwitch; CSwap.IsChecked = C.SwapKnob; CGame.IsChecked = C.GamePause; if (Games.Text != C.Games) Games.Text = C.Games;
             Dbl.Value = C.DoubleMs; Hld.Value = C.HoldMs; Times();
-            PadPage(); busy = false; DrawPad(); Editor(); DispPage(); LedPage(); KeysPage();
+            PadPage(); busy = false; DrawPad(); Editor(); DispPage(); LedPage(); KeysPage(); DevPage();
         }
         void Times() { DblV.Text = C.DoubleMs + " ms"; HoldV.Text = C.HoldMs + " ms"; }
 
@@ -255,7 +255,7 @@ namespace PadStudio
         }
 
         // ---------- Ereignisse ----------
-        void Nav(object s, RoutedEventArgs e) { if (P3 == null || PK == null) return; stopRec?.Invoke(); FrameworkElement[] p = { P0, P1, P2, P3, PD, PL, PK }; RadioButton[] n = { N0, N1, N2, N3, ND, NL, NK }; for (int i = 0; i < 7; i++) p[i].Visibility = n[i] == s ? Visibility.Visible : Visibility.Collapsed; if (s == NK) KeysPage(); }
+        void Nav(object s, RoutedEventArgs e) { if (P3 == null || PK == null || PG == null) return; stopRec?.Invoke(); FrameworkElement[] p = { P0, P1, P2, P3, PD, PL, PK, PG }; RadioButton[] n = { N0, N1, N2, N3, ND, NL, NK, NG }; for (int i = 0; i < 8; i++) p[i].Visibility = n[i] == s ? Visibility.Visible : Visibility.Collapsed; if (s == NK) KeysPage(); if (s == NG) DevPage(); }
         void Gest(object s, RoutedEventArgs e) { gest = s == G1 ? "double" : s == G2 ? "hold" : "short"; if (!busy) Editor(); }
         void Pause_Click(object s, RoutedEventArgs e) { App.TogglePause(); }
         void Prof_Changed(object s, SelectionChangedEventArgs e) { if (busy || Prof.SelectedIndex < 0) return; edit = Prof.SelectedIndex; App.SetActive(edit); }

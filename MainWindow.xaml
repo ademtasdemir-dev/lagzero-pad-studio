@@ -6,7 +6,7 @@
         <Image Source="logo.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/>
         <StackPanel Margin="12,0,28,0" VerticalAlignment="Center"><TextBlock FontSize="19" FontWeight="Bold"><Run Text="LAG"/><Run Text="|" Foreground="{StaticResource RedHi}"/><Run Text="ZERØ"/></TextBlock><TextBlock Text="PAD STUDIO" FontSize="11" Foreground="{StaticResource Dim}"/></StackPanel>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <RadioButton x:Name="N0" Tag="nav_map" IsChecked="True" Checked="Nav"/><RadioButton x:Name="ND" Tag="nav_disp" Checked="Nav"/><RadioButton x:Name="NL" Tag="nav_led" Checked="Nav"/><RadioButton x:Name="N1" Tag="nav_pad" Checked="Nav"/><RadioButton x:Name="N2" Tag="nav_set" Checked="Nav"/><RadioButton x:Name="NK" Tag="nav_keys" Checked="Nav"/><RadioButton x:Name="N3" Tag="nav_help" Checked="Nav"/>
+          <RadioButton x:Name="N0" Tag="nav_map" IsChecked="True" Checked="Nav"/><RadioButton x:Name="ND" Tag="nav_disp" Checked="Nav"/><RadioButton x:Name="NL" Tag="nav_led" Checked="Nav"/><RadioButton x:Name="N1" Tag="nav_pad" Checked="Nav"/><RadioButton x:Name="N2" Tag="nav_set" Checked="Nav"/><RadioButton x:Name="NK" Tag="nav_keys" Checked="Nav"/><RadioButton x:Name="N3" Tag="nav_help" Checked="Nav"/><RadioButton x:Name="NG" Tag="nav_dev" Checked="Nav"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
           <Border Background="{StaticResource Panel2}" CornerRadius="16" Padding="12,7" Margin="0,0,10,0"><StackPanel Orientation="Horizontal"><Ellipse x:Name="Dot" Width="10" Height="10" Fill="{StaticResource Dim}" Margin="0,0,8,0"/><TextBlock x:Name="Status" FontSize="13" TextWrapping="NoWrap"/></StackPanel></Border>
@@ -71,12 +71,14 @@
       </StackPanel></ScrollViewer>
       <!-- Kürzel -->
       <ScrollViewer x:Name="PK" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Keys" MaxWidth="980"/></ScrollViewer>
+      <!-- Geräte -->
+      <ScrollViewer x:Name="PG" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Devs" MaxWidth="980"/></ScrollViewer>
       <!-- Hilfe -->
       <ScrollViewer x:Name="P3" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel MaxWidth="900">
         <TextBlock Tag="nav_help" Style="{StaticResource H}" FontSize="24" Margin="0,0,0,14"/>
         <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel><TextBlock Tag="help_h1" Style="{StaticResource H}" Margin="0,0,0,8"/><TextBlock Tag="help_1" LineHeight="26" FontSize="15"/></StackPanel></Border>
         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Tag="help_h2" Style="{StaticResource H}" Margin="0,0,0,8"/><TextBlock Tag="help_2" LineHeight="26" FontSize="15"/></StackPanel></Border>
-        <TextBlock Style="{StaticResource D}" Margin="4,14,0,0" Text="LAGZERO Pad Studio 2.5.0 · SmartKeyBoard_X3_LCD (CH582M, USB 1189:8890) · wchisp (GPL-2.0), Lucide (ISC), Inter &amp; Roboto (OFL)"/>
+        <TextBlock Style="{StaticResource D}" Margin="4,14,0,0" Text="LAGZERO Pad Studio 2.6.0 · SmartKeyBoard_X3_LCD (CH582M, USB 1189:8890) · wchisp (GPL-2.0), Lucide (ISC), Inter &amp; Roboto (OFL)"/>
       </StackPanel></ScrollViewer>
     </Grid>
   </DockPanel>

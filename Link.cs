@@ -21,6 +21,11 @@ namespace PadStudio
         public int ColorMode { get; set; }
         public int ColorSec { get; set; } = 5;
         public int VolStep { get; set; } = 2;
+        public int VisStyle { get; set; }
+        public int ClockStyle { get; set; }
+        public int ClockPages { get; set; } = 31;
+        public int ClockSec { get; set; } = 6;
+        public bool ClockSeconds { get; set; } = true;
         public bool KnobAudio { get; set; } = true;
         public bool KnobMenu { get; set; } = true;
         public int IdleMode { get; set; } = 1;
@@ -40,14 +45,14 @@ namespace PadStudio
             for (int i = 0; i < 3; i++) Rgb(Colors != null && Colors.Length > i ? Colors[i] : "#FF1923").CopyTo(b, 3 + 3 * i);
             b[12] = B(IdleMode, 0, 5); b[13] = B(IdleImage, 0, 12); int s = Math.Max(3, Math.Min(3600, IdleSec)); b[14] = (byte)s; b[15] = (byte)(s >> 8); b[16] = B(SlideSec, 1, 120);
             b[17] = B(DispBright, 5, 100); b[18] = (byte)Math.Max(0, Array.IndexOf(L.Codes, c.Lang)); b[19] = (byte)(c.SwapKnob ? 1 : 0); b[20] = B(c.DoubleMs / 10, 15, 80); b[21] = B(c.HoldMs / 10, 20, 150);
-            b[22] = (byte)(SleepDark ? 1 : 0); b[23] = BootImage < 0 ? (byte)255 : B(BootImage, 0, 12); b[24] = B(c.Profiles.Count, 1, 8); b[25] = B(ColorMode, 0, 2); b[26] = B(ColorSec, 1, 60); b[27] = (byte)((KnobAudio ? 0 : 1) | (KnobMenu ? 0 : 2)); b[28] = (byte)(VolStep == 1 || VolStep == 5 || VolStep == 10 ? VolStep : 2); return b;
+            b[22] = (byte)(SleepDark ? 1 : 0); b[23] = BootImage < 0 ? (byte)255 : B(BootImage, 0, 12); b[24] = B(c.Profiles.Count, 1, 8); b[25] = B(ColorMode, 0, 2); b[26] = B(ColorSec, 1, 60); b[27] = (byte)((KnobAudio ? 0 : 1) | (KnobMenu ? 0 : 2)); b[28] = (byte)(VolStep == 1 || VolStep == 5 || VolStep == 10 ? VolStep : 2); b[29] = B(VisStyle, 0, 2); return b;
         }
     }
 
     /// <summary>Verbindung zur LAGZERO-Pad-Firmware: Befehle, Ereignisse, automatischer Abgleich.</summary>
     public static class Link
     {
-        public const int Vis = 255, MaxProfiles = 8, Images = 13, ImgBytes = 25600; public static readonly Version Latest = new Version(1, 4);
+        public const int Vis = 255, ClockImg = 254, MaxProfiles = 8, Images = 13, ImgBytes = 25600; public static readonly Version Latest = new Version(1, 5);
         public static bool On { get; private set; } public static Version Fw = new Version(0, 0); public static int ImageMask; public static bool Busy;
         public static event Action Changed, ImagesChanged; public static Action<int, int, int> HostAction; public static Action<int> ProfileChanged; public static Action<int, int> LedChanged; public static Action<string, bool> Raw;
         static FileStream fs; static readonly object wl = new object(); static int seq; static readonly ConcurrentDictionary<int, TaskCompletionSource<byte[]>> wait = new ConcurrentDictionary<int, TaskCompletionSource<byte[]>>();
@@ -119,7 +124,7 @@ namespace PadStudio
         }
         public static int Rgb565(string s) { var c = Dev.Rgb(s); return c[0] >> 3 << 11 | c[1] >> 2 << 5 | c[2] >> 3; }
         public static readonly string[] Palette = { "#FF3B47", "#3BB3FF", "#59D05E", "#FFB400", "#C55CFF", "#00FFC8", "#FF6463", "#FFFF00" };
-        static byte[] NameBytes(int i) { var p = C.Profiles[i]; int v = Rgb565(string.IsNullOrEmpty(p.Color) ? Palette[i % 8] : p.Color); var b = new byte[23]; b[0] = (byte)v; b[1] = (byte)(v >> 8); Utf8(p.Name, 20).CopyTo(b, 2); b[22] = (byte)(p.Image == Vis ? Vis : Math.Max(0, Math.Min(Images, p.Image))); return b; }
+        static byte[] NameBytes(int i) { var p = C.Profiles[i]; int v = Rgb565(string.IsNullOrEmpty(p.Color) ? Palette[i % 8] : p.Color); var b = new byte[23]; b[0] = (byte)v; b[1] = (byte)(v >> 8); Utf8(p.Name, 20).CopyTo(b, 2); b[22] = (byte)(p.Image == Vis || p.Image == ClockImg ? p.Image : Math.Max(0, Math.Min(Images, p.Image))); return b; }
 
         // ---------- Übertragung ----------
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern SafeFileHandle CreateFile(string p, uint a, uint s, IntPtr sec, uint c, uint f, IntPtr t);
@@ -223,20 +228,43 @@ namespace PadStudio
         public static void Bars(byte[] b) { if (!On || Busy) return; try { Send(Cat(0xB6, 0, b)); } catch { } }
         // ---------- Bilder ----------
         public static uint Crc(byte[] d) { uint c = ~0u; foreach (var x in d) { c ^= x; for (int i = 0; i < 8; i++) c = (c & 1) != 0 ? c >> 1 ^ 0xEDB88320 : c >> 1; } return ~c; }
-        public static void PutImage(int slot, byte[] px, string name, Action<int> progress)
+        // Art jedes Platzes: 0 Bild, 1 Animation, 2 weiterer Teil einer Animation. Root = Platz der Animation, zu der er gehört.
+        public static readonly byte[] Kind = new byte[Images]; public static readonly int[] Root = Enumerable.Range(0, Images).ToArray(); public static readonly byte[][] Parts = new byte[Images][];
+        static readonly uint[] Known = new uint[Images];
+        /// <summary>Löscht zwischengespeicherte Bilder, die nicht mehr auf dem Pad sind. Nichts bleibt heimlich auf dem PC liegen.</summary>
+        public static void PruneCache() { var keep = new HashSet<string>(Enumerable.Range(0, Images).Where(i => (ImageMask >> i & 1) != 0).Select(i => Known[i].ToString("x8") + ".565")); foreach (var f in Directory.GetFiles(CacheDir)) if (!keep.Contains(Path.GetFileName(f))) try { File.Delete(f); } catch { } }
+        static byte[] Head(int slot)
+        {
+            var r = Cmd(0xB4, new[] { (byte)slot }); Kind[slot] = 0; Root[slot] = slot; Parts[slot] = null; if (r[2] != 0) return null; Known[slot] = BitConverter.ToUInt32(r, 27); if (Fw >= new Version(1, 5)) { Kind[slot] = r[31]; int n = Math.Min((int)r[32], Images); if (r[31] != 0 && n > 0) { Parts[slot] = r.Skip(33).Take(n).ToArray(); if (Parts[slot][0] < Images) Root[slot] = Parts[slot][0]; } } return r;
+        }
+        /// <summary>Alle Plätze, die zusammen mit diesem gelöscht werden müssen (der erste zuerst).</summary>
+        public static int[] Group(int slot) { var p = Kind[slot] == 0 ? null : Parts[Root[slot]]; return p == null ? new[] { slot } : p.Select(x => (int)x).Where(x => x < Images && Root[x] == Root[slot]).DefaultIfEmpty(slot).ToArray(); }
+        public static List<int> FreeFor(int slot) { var g = Group(slot); var l = new List<int> { Root[slot] }; for (int i = 0; i < Images; i++) if (i != l[0] && ((ImageMask >> i & 1) == 0 || g.Contains(i))) l.Add(i); return l; }
+        static void Clear(int slot) { foreach (var i in Group(slot)) if ((ImageMask >> i & 1) != 0) { Need(Cmd(0xAA, new[] { (byte)i }, 6000)); ImageMask &= ~(1 << i); Kind[i] = 0; Root[i] = i; Parts[i] = null; } }
+        public static void PutAnim(int slot, byte[] data, string name, Action<int> progress)
+        {
+            if (Fw < new Version(1, 5)) throw new IOException(L.T("gif_fw")); int n = Anim.Slots(data.Length); var free = FreeFor(slot); if (n > free.Count) throw new IOException(string.Format(L.T("gif_big"), n, free.Count)); Clear(slot); var use = free.Take(n).ToList(); var list = new byte[13]; for (int i = 0; i < n; i++) list[i] = (byte)use[i];
+            for (int k = n - 1; k >= 0; k--) { int q = n - 1 - k; var px = new byte[ImgBytes]; Array.Copy(data, k * ImgBytes, px, 0, Math.Min(ImgBytes, data.Length - k * ImgBytes)); Put(use[k], px, name, Cat(k == 0 ? 1 : 2, n, list), p => progress?.Invoke((q * 100 + p) / n)); } // der erste Platz zuletzt, erst dann ist die Animation gültig
+            foreach (var i in use) Head(i); ImagesChanged?.Invoke();
+        }
+        public static byte[] GetAnim(int slot) { Head(slot); return Parts[slot].SelectMany(i => { string n; return GetImage(i, out n) ?? new byte[ImgBytes]; }).ToArray(); }
+        public static void LiveStart(byte[] pal) { Send(new byte[] { 0xB7, 0, 1, 0, 0, 0 }); var c = Anim.Pal565(pal); for (int i = 0; i < c.Length / 2; i += 28) { int n = Math.Min(28, c.Length / 2 - i); Send(Cat(0xB8, 0, i, n, c.Skip(i * 2).Take(n * 2).ToArray())); } }
+        public static void LiveDraw(List<Tuple<int, byte[]>> o, bool wipe) { for (int i = 0; i < o.Count; i++) Send(Cat(0xB7, 0, i == o.Count - 1 || wipe && i % 12 == 11 ? 2 : 0, o[i].Item1 & 255, o[i].Item1 >> 8, o[i].Item2.Length, o[i].Item2)); }
+        public static void PutImage(int slot, byte[] px, string name, Action<int> progress) { if (Kind[slot] != 0) Clear(slot); Put(slot, px, name, new byte[15], progress); Head(slot); ImagesChanged?.Invoke(); }
+        static void Put(int slot, byte[] px, string name, byte[] extra, Action<int> progress)
         {
             if (px.Length != ImgBytes) throw new ArgumentException(); Need(Cmd(0xA7, new[] { (byte)slot }, 9000));
             for (int o = 0; o < px.Length; o += 56) { int n = Math.Min(56, px.Length - o); Need(Cmd(0xA8, Cat(o & 255, o >> 8 & 255, o >> 16, n, px.Skip(o).Take(n).ToArray()), 4000)); if (o % 2240 == 0) progress?.Invoke(o * 100 / px.Length); }
-            Need(Cmd(0xA9, Cat(BitConverter.GetBytes(Crc(px)), Utf8(name, 24)), 5000)); ImageMask |= 1 << slot; Cache(px); progress?.Invoke(100); ImagesChanged?.Invoke();
+            Need(Cmd(0xA9, Cat(BitConverter.GetBytes(Crc(px)), Utf8(name, 24), extra), 5000)); ImageMask |= 1 << slot; Cache(px); progress?.Invoke(100);
         }
         static void Need(byte[] r) { if (r[2] != 0) throw new IOException(L.T("err_write") + " (" + r[2] + ")"); }
-        public static void DelImage(int slot) { Need(Cmd(0xAA, new[] { (byte)slot }, 6000)); ImageMask &= ~(1 << slot); ImagesChanged?.Invoke(); }
-        public static void ShowImage(int slot) { Cmd(0xAB, new byte[] { (byte)slot, 5 }); }
+        public static void DelImage(int slot) { Clear(slot); ImagesChanged?.Invoke(); }
+        public static void ShowImage(int slot) { Cmd(0xAB, new byte[] { (byte)slot, (byte)(Kind[slot] == 1 ? 10 : 5) }); }
         static string CacheDir { get { var d = Path.Combine(Config.Dir, "bilder"); Directory.CreateDirectory(d); return d; } }
         static void Cache(byte[] px) { try { File.WriteAllBytes(Path.Combine(CacheDir, Crc(px).ToString("x8") + ".565"), px); } catch { } }
         public static byte[] GetImage(int slot, out string name)
         {
-            var r = Cmd(0xB4, new[] { (byte)slot }); name = ""; if (r[2] != 0) return null; name = Encoding.UTF8.GetString(r, 3, 24).TrimEnd('\0'); var f = Path.Combine(CacheDir, BitConverter.ToUInt32(r, 27).ToString("x8") + ".565");
+            var r = Head(slot); name = ""; if (r == null) return null; name = Encoding.UTF8.GetString(r, 3, 24).TrimEnd('\0'); var f = Path.Combine(CacheDir, BitConverter.ToUInt32(r, 27).ToString("x8") + ".565");
             if (File.Exists(f)) { var c = File.ReadAllBytes(f); if (c.Length == ImgBytes) return c; }
             var b = new byte[ImgBytes]; for (int i = 0; i * 48 < ImgBytes; i++) { var x = Cmd(0xB3, new[] { (byte)slot, (byte)i, (byte)(i >> 8) }); Need(x); Array.Copy(x, 3, b, i * 48, Math.Min(48, ImgBytes - i * 48)); }
             Cache(b); return b;

@@ -15,13 +15,19 @@ Tasten belegen, eigene Bilder aufs Display laden, LEDs zur Musik tanzen lassen.
 
 - **Tasten belegen:** Tastenkombinationen und Makros, F1 bis F24, Text, Programme und Webseiten, Medien, Maus, Windows-Funktionen. Jede Taste kann kurz, doppelt und lang etwas anderes.
 - **8 Profile**, umschaltbar direkt am Pad oder automatisch je nach Programm.
-- **Display:** bis zu 13 eigene Bilder, Diashow, Uhr, Lautstärke und eine Live-Visualisierung der Musik.
+- **Display:** eigene Bilder und animierte GIFs, Diashow, Lautstärke und eine Live-Anzeige zur Musik in drei Stilen.
+- **Uhr und Sensoren** in drei Designs: Uhrzeit, Temperatur, Takt und Last von CPU und Grafikkarte, RAM, FPS und 1 % Low.
+- **Animationen erstellen:** Symbol eines installierten Programms mit getipptem Schriftzug oder eine Filmklappe.
 - **LEDs:** 7 Effekte, eigene Farben, weicher Farbwechsel, Musik-Modus.
 - **Lautstärke in 1-, 2-, 5- oder 10-%-Schritten**, einstellbar direkt am gezeigten Drehknopf.
 - **Läuft im Pad:** Tasten, Medien, Profile, Bilder und LED-Effekte sind im Pad gespeichert und gehen an jedem PC, auch ohne das Programm.
 - **Deutsch, Türkisch und Englisch.**
 
-![Sechs Display-Anzeigen: Belegung, Profilmenü, Audio-Tasten, Live-Visualisierung, Uhr, eigene Bilder](docs/anzeigen.jpg)
+![Neun Display-Anzeigen: Belegung, Profilmenü, Audio-Tasten, drei Musik-Stile, Klappuhr, Sensoren, Animation](docs/anzeigen.jpg)
+
+**Uhr und Sensoren:** Klappuhr, Aurora und Neon
+
+![Uhr, CPU, GPU, RAM und FPS in drei Designs](docs/uhr.jpg)
 
 ## Kürzel am Pad
 
@@ -37,6 +43,10 @@ Profilmenü und Audio-Tasten lassen sich in Pad Studio abschalten. Dann sind Dop
 ## So sieht das Programm aus
 
 ![Belegung: links das Pad, rechts die Aktion der gewählten Taste](docs/app-belegung.png)
+
+| Display | GIF zuschneiden |
+| --- | --- |
+| ![Display-Einstellungen mit Uhr und Sensoren](docs/app-display.png) | ![GIF-Dialog mit Vorschau](docs/app-gif.png) |
 
 | LEDs | Kürzel |
 | --- | --- |
@@ -65,14 +75,33 @@ Beim ersten Mal muss das Pad geöffnet werden. Du brauchst einen Schraubendreher
 
 Fehlt der Treiber für den Lade-Modus, zeigt Pad Studio den Link zum Chip-Hersteller. Spätere Updates gehen mit einem Klick, ohne Öffnen und ohne Pinzette.
 
+## GIFs
+
+Unter „Display“ auf „Bild vom PC“ klicken und ein GIF wählen. Pad Studio schneidet es zu, reduziert die Farben und zeigt vorher, wie es auf dem Pad aussieht. Alle Bilder und GIFs teilen sich 13 Speicherplätze. Wie viele ein GIF braucht, steht im Dialog. Einfache Animationen kommen mit 1 bis 2 Plätzen aus, Filmszenen brauchen mehr.
+
+## Messwerte
+
+Takt, Last und RAM kommen von Windows, die Werte der Grafikkarte vom NVIDIA-Treiber. Für CPU-Temperatur, FPS und 1 % Low muss [HWiNFO](https://www.hwinfo.com) laufen, mit eingeschaltetem „Shared Memory Support“. In der kostenlosen Version schaltet sich das nach 12 Stunden ab.
+
+## Welche Geräte?
+
+| Gerät | Stand |
+| --- | --- |
+| SmartKeyBoard_X3_LCD (3 Tasten, Knopf, Display) | läuft, mit eigener Firmware |
+| CH57x-Pads mit 3 bis 16 Tasten | nur Modell 1189:8890, weitere brauchen eine Anpassung |
+| Elgato Stream Deck, Ajazz / Mirabox, QMK / VIA | geplant |
+
+Dein Gerät fehlt? Schreib ein [Issue](../../issues) mit Name, Foto und USB-Nummer (VID und PID).
+
 ## Wann muss das Programm laufen?
 
 | Ohne Programm | Nur mit Programm im Hintergrund |
 | --- | --- |
 | Tasten und Kombinationen, F1 bis F24 | Text einfügen, Makros mit mehreren Schritten |
 | Medien, Lautstärke, Maus | Programme und Webseiten öffnen, Spotify starten |
-| Profile, Bilder, LED-Effekte | LEDs zur Musik, Live-Visualisierung |
-| Uhr, nachdem sie einmal gestellt wurde (bis das Kabel gezogen wird) | Lautstärke einzelner Programme, automatischer Profilwechsel |
+| Profile, Bilder, GIFs, LED-Effekte | LEDs zur Musik, Musik-Anzeige |
+| einfache Uhr, nachdem sie einmal gestellt wurde (bis das Kabel gezogen wird) | schöne Uhr mit Sensoren |
+| | Lautstärke einzelner Programme, automatischer Profilwechsel |
 
 Im Hintergrund braucht Pad Studio etwa 16 bis 18 MB Arbeitsspeicher. Es nimmt keinen Ton auf und schickt nichts ins Internet.
 
@@ -85,7 +114,7 @@ dotnet build -c Release
 .\test.ps1
 ```
 
-`test.ps1` baut das Programm und startet den Selbsttest mit rund 490 Prüfungen. Geschrieben ist es in C# mit WPF (.NET Framework 4.8), ohne zusätzliche Pakete.
+`test.ps1` baut das Programm und startet den Selbsttest mit rund 540 Prüfungen. Geschrieben ist es in C# mit WPF (.NET Framework 4.8), ohne zusätzliche Pakete.
 
 ## Lizenz
 

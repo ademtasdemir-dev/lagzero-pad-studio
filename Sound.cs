@@ -53,7 +53,7 @@ namespace PadStudio
         /// <summary>20 Balken (0..76) aus 2048 Werten, tiefe Töne links.</summary>
         public class Spectrum
         {
-            const int N = 2048; readonly double[] ring = new double[N], re = new double[N], im = new double[N], win = new double[N]; readonly int[] lo = new int[21]; int pos; double top = -34; readonly double[] cur = new double[20];
+            const int N = 2048; readonly double[] ring = new double[N], re = new double[N], im = new double[N], win = new double[N]; readonly int[] lo = new int[21]; int pos; double top = -34; readonly double[] cur = new double[20], mean = new double[20], dev = new double[20]; bool init;
             public Spectrum(int rate) { for (int i = 0; i < N; i++) win[i] = .5 - .5 * Math.Cos(2 * Math.PI * i / (N - 1)); for (int i = 0; i <= 20; i++) lo[i] = Math.Max(1, (int)Math.Round(45 * Math.Pow(14000.0 / 45, i / 20.0) * N / rate)); for (int i = 1; i <= 20; i++) if (lo[i] <= lo[i - 1]) lo[i] = lo[i - 1] + 1; }
             public void Add(double x) { ring[pos] = x; pos = (pos + 1) & (N - 1); }
             public byte[] Get()
@@ -62,8 +62,10 @@ namespace PadStudio
                 for (int s = 2; s <= N; s <<= 1) { double w = -2 * Math.PI / s; for (int k = 0; k < s / 2; k++) { double c = Math.Cos(w * k), d = Math.Sin(w * k); for (int i = k; i < N; i += s) { int j = i + s / 2; double x = re[j] * c - im[j] * d, y = re[j] * d + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; } } }
                 var o = new byte[20]; var db = new double[20]; double mx = -120;
                 for (int b = 0; b < 20; b++) { double e = 0; for (int i = lo[b]; i < lo[b + 1] && i < N / 2; i++) e = Math.Max(e, re[i] * re[i] + im[i] * im[i]); db[b] = 10 * Math.Log10(e / (N * N / 16.0) + 1e-12) + b * 1.1; mx = Math.Max(mx, db[b]); }
-                top = Math.Max(mx, Math.Max(-46, top - .06));
-                for (int b = 0; b < 20; b++) { double v = mx < -75 ? 0 : Math.Max(0, Math.Min(1, (db[b] - top + 42) / 42)); v = Math.Pow(v, 1.35) * 76; cur[b] = v > cur[b] ? cur[b] + (v - cur[b]) * .75 : Math.Max(v, cur[b] - 5); o[b] = (byte)(cur[b] < 1 ? 0 : cur[b]); }
+                top = Math.Max(mx, Math.Max(-46, top - .06)); bool snd = mx > -75;
+                // Jede Tonlage wird an ihrem eigenen Mittelwert gemessen: So bewegt sich auch laute, dichte Musik, statt oben zu kleben.
+                if (snd && !init) { init = true; for (int b = 0; b < 20; b++) { mean[b] = db[b]; dev[b] = 5; } }
+                for (int b = 0; b < 20; b++) { double v = 0; if (snd) { double e = db[b] - mean[b]; mean[b] += e * (Math.Abs(e) > 12 ? .05 : .018); dev[b] += (Math.Abs(e) - dev[b]) * .018; v = Math.Max(0, Math.Min(1, .32 + e / (Math.Max(dev[b], 2.5) * 4))) * (.55 + .45 * Math.Max(0, Math.Min(1, (db[b] - top + 45) / 45))) * 76; } cur[b] = v > cur[b] ? cur[b] + (v - cur[b]) * .7 : Math.Max(v, cur[b] * .84); o[b] = (byte)(cur[b] < 1 ? 0 : cur[b]); }
                 return o;
             }
         }

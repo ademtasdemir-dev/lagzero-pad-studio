@@ -29,6 +29,7 @@ namespace PadStudio
             if (e.Args.Length > 0 && e.Args[0] == "--selftest") { TestMode = true; SelfTest.Start(e.Args.Length > 1 ? e.Args[1] : null); return; }
             if (e.Args.Length > 1 && e.Args[0] == "--livetest") { TestMode = true; LiveTest.Start(e.Args[1]); return; }
             if (e.Args.Length > 1 && e.Args[0] == "--fwtest") { TestMode = true; FwTest.Start(e.Args[1]); return; }
+            if (e.Args.Length > 2 && e.Args[0] == "--bilder") { TestMode = true; FwTest.Fill(e.Args); return; }
             if (e.Args.Length > 1 && e.Args[0] == "--padtest") { TestMode = true; LiveTest.PadWrite(e.Args[1]); return; }
             bool first; mutex = new Mutex(true, "LAGZERO.PadStudio", out first);
             var show = new EventWaitHandle(false, EventResetMode.AutoReset, "LAGZERO.PadStudio.Show");
@@ -44,7 +45,7 @@ namespace PadStudio
             var t2 = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) }; t2.Tick += (s, x) => Poll(); t2.Start(); Poll();
             Link.Changed += () => UI(LinkChanged); Link.VolumeStep = (u, n) => UI(() => Sound.StepMaster(u, n)); Link.HostAction = (p, c, g) => UI(() => FromPad(p, c, g)); Link.Raw = (id, d) => UI(() => PadEvent?.Invoke(id, d));
             Link.ProfileChanged = i => UI(() => { if (i >= Cfg.Profiles.Count) return; Effective = Cfg.Active = i; lastFore = Fore.Name(); Cfg.Save(); Changed?.Invoke(); });
-            Link.LedChanged = (m, b) => UI(() => { Cfg.Dev.LedMode = m; Cfg.Dev.LedBright = b; Cfg.Save(); Changed?.Invoke(); }); Link.Start(); Changed += MusicState;
+            Link.LedChanged = (m, b) => UI(() => { Cfg.Dev.LedMode = m; Cfg.Dev.LedBright = b; Cfg.Save(); Changed?.Invoke(); }); Link.Start(); Live.Start(); Changed += MusicState;
             var t3 = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) }; int vol = -3; t3.Tick += (s, x) => { if (!Link.On || !Cfg.Dev.ShowVolume) { vol = -3; return; } int v = Sound.Master(); if (v == vol) return; bool first = vol == -3; vol = v; if (!first && v != -2) Link.Toast(v < 0 ? L.T("muted_all") : L.T("volume") + " " + v + " %", v < 0 ? 0 : v); }; t3.Start();
             if (!e.Args.Contains("--tray")) ShowWin(); else Slim(8);
         }

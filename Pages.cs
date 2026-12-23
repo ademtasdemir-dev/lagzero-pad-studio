@@ -57,10 +57,13 @@ namespace PadStudio
             if (V.IdleMode == 5) row.Children.Add(new TextBlock { Text = L.T("vis_d"), Style = St("D"), MaxWidth = 520, VerticalAlignment = VerticalAlignment.Center });
             if (V.IdleMode == 2) { var t = new[] { 2, 3, 5, 8, 15, 30, 60 }; int k = Array.FindIndex(t, x => x >= V.SlideSec); row.Children.Add(Field("d_slide", Pick(t.Select(x => x + " " + L.T("sec")), k < 0 ? 6 : k, i => { V.SlideSec = t[i]; C.Save(); }, 170))); }
             Disp.Children.Add(Card(Head("d_idle"), row, Slide("d_bright", 5, 100, V.DispBright, " %", v => { V.DispBright = v; C.Save(); }), Check("d_vol", V.ShowVolume, v => { V.ShowVolume = v; C.Save(); })));
+            // Uhr und Sensoren, Musik
+            if (V.IdleMode == 4 || C.Profiles.Any(p => p.Image == Link.ClockImg)) Disp.Children.Add(ClockCard());
+            if (V.IdleMode == 5 || C.Profiles.Any(p => p.Image == Link.Vis)) Disp.Children.Add(Card(Head("v_title"), Sub("v_d"), Choice(new[] { "v_0", "v_1", "v_2" }, V.VisStyle, i => { V.VisStyle = i; C.Save(); DispPage(); })));
             // Bilder
             var g = new WrapPanel(); for (int i = 0; i < Link.Images; i++) g.Children.Add(Tile(i));
             bool has = thumbs.ContainsKey(imgSel); var a = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
-            a.Children.Add(Btn("img_pick", PickImage, true));
+            a.Children.Add(Btn("img_pick", PickImage, true)); a.Children.Add(Btn("mk_btn", MakeImage));
             if (has) { a.Children.Add(Btn("img_show", () => Do(() => Link.ShowImage(imgSel)))); a.Children.Add(Btn("img_idle", () => { V.IdleMode = 1; V.IdleImage = imgSel; C.Save(); DispPage(); })); a.Children.Add(Btn("img_boot", () => { V.BootImage = imgSel; C.Save(); DispPage(); })); a.Children.Add(Btn("img_del", () => { if (Dlg.Ask(L.T("img_delq"), L.T("yes"), L.T("no")) == 0) Do(() => Link.DelImage(imgSel)); })); }
             if (moving) a.IsEnabled = false;
             Disp.Children.Add(Card(Head("d_imgs"), Sub("d_imgs_d"), g, a, upText != null || loading ? new TextBlock { Text = upText ?? L.T("img_load"), Foreground = B("Amber"), Margin = new Thickness(0, 4, 0, 0) } : null));
@@ -71,7 +74,7 @@ namespace PadStudio
                 int k = i; var p = C.Profiles[i]; var d = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
                 d.Children.Add(Swatch(string.IsNullOrEmpty(p.Color) ? Link.Palette[k % 8] : p.Color, 38, 38, c => { p.Color = c; C.Save(); DispPage(); }, true)); ((FrameworkElement)d.Children[0]).Margin = new Thickness(0, 0, 10, 0);
                 var nm = new TextBox { Text = p.Name, MaxLength = 20, Width = 260 }; nm.TextChanged += (s, e) => { if (nm.Text.Trim() == "") return; p.Name = nm.Text.Trim(); C.Save(); }; nm.LostFocus += (s, e) => App.Notify(); d.Children.Add(nm);
-                var im = new List<int>(); for (int j = 0; j < Link.Images; j++) if (thumbs.ContainsKey(j) || p.Image == j + 1) im.Add(j); var pk = Pick(new[] { L.T("d_noimg"), L.T("d_i5") }.Concat(im.Select(j => (j + 1) + "  " + (thumbNames.ContainsKey(j) ? thumbNames[j] : ""))), p.Image == 0 ? 0 : p.Image == Link.Vis ? 1 : im.IndexOf(p.Image - 1) + 2, j => { p.Image = j == 0 ? 0 : j == 1 ? Link.Vis : im[j - 2] + 1; C.Save(); App.MusicState(); }, 260); pk.Margin = new Thickness(10, 0, 0, 0); d.Children.Add(pk); ps.Children.Add(d);
+                var im = new List<int>(); for (int j = 0; j < Link.Images; j++) if (thumbs.ContainsKey(j) && Link.Kind[j] != 2 || p.Image == j + 1) im.Add(j); var pk = Pick(new[] { L.T("d_noimg"), L.T("d_i5"), L.T("d_clock") }.Concat(im.Select(j => (j + 1) + "  " + (thumbNames.ContainsKey(j) ? thumbNames[j] : ""))), p.Image == 0 ? 0 : p.Image == Link.Vis ? 1 : p.Image == Link.ClockImg ? 2 : im.IndexOf(p.Image - 1) + 3, j => { p.Image = j == 0 ? 0 : j == 1 ? Link.Vis : j == 2 ? Link.ClockImg : im[j - 3] + 1; C.Save(); App.MusicState(); Dispatcher.BeginInvoke((Action)DispPage); }, 260); pk.Margin = new Thickness(10, 0, 0, 0); d.Children.Add(pk); ps.Children.Add(d);
             }
             Disp.Children.Add(Card(Head("d_prof"), Sub("d_prof_d"), ps));
         }
@@ -81,9 +84,11 @@ namespace PadStudio
             if (has) g.Children.Add(new Image { Source = b, Width = 160, Height = 80 }); else g.Children.Add(new TextBlock { Text = (Link.ImageMask >> i & 1) != 0 ? "…" : L.T("d_empty"), Style = St("D"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
             var tags = new List<string>(); if (has && V.IdleMode == 1 && V.IdleImage == i) tags.Add(L.T("img_isidle")); if (has && V.BootImage == i) tags.Add(L.T("img_isboot"));
             if (tags.Count > 0) g.Children.Add(new Border { Background = B("Red"), CornerRadius = new CornerRadius(4), Padding = new Thickness(6, 1, 6, 2), Margin = new Thickness(5), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Child = new TextBlock { Text = string.Join(" · ", tags), FontSize = 11, FontWeight = FontWeights.SemiBold } });
+            if (Link.Kind[i] == 1 && has) g.Children.Add(new Border { Background = B("Panel2"), CornerRadius = new CornerRadius(4), Padding = new Thickness(6, 1, 6, 2), Margin = new Thickness(5), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Child = new TextBlock { Text = "GIF", FontSize = 11, FontWeight = FontWeights.SemiBold } });
+            if (Link.Kind[i] == 2) { g.Children.Clear(); has = false; g.Children.Add(new TextBlock { Text = string.Format(L.T("gif_part"), Link.Root[i] + 1), Style = St("D"), TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }); }
             var box = new Border { BorderBrush = B(i == imgSel ? "RedHi" : "Line"), BorderThickness = new Thickness(i == imgSel ? 3 : 1), Padding = new Thickness(i == imgSel ? 0 : 2), CornerRadius = new CornerRadius(4), Child = g };
             var s = new StackPanel { Margin = new Thickness(0, 0, 12, 10), Cursor = Cursors.Hand, Background = Brushes.Transparent, Children = { box, new TextBlock { Text = (i + 1) + (thumbNames.ContainsKey(i) && has ? "  " + thumbNames[i] : ""), Style = St("D"), Width = 164, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(2, 4, 0, 0) } } };
-            s.MouseLeftButtonUp += (o, e) => { imgSel = i; DispPage(); }; return s;
+            s.MouseLeftButtonUp += (o, e) => { imgSel = Link.Root[i]; DispPage(); }; return s;
         }
         public void TestThumb(int i, BitmapSource b, string n) { thumbs[i] = b; thumbNames[i] = n; }
         void Do(Action a) { Task.Run(() => { try { a(); } catch (Exception e) { App.UI(() => Dlg.Info(L.T("failed") + " " + (e.InnerException ?? e).Message)); } }); }
@@ -92,7 +97,7 @@ namespace PadStudio
             int gen = ++loadGen; loading = true; int mask = Link.ImageMask; foreach (var k in thumbs.Keys.Where(k => (mask >> k & 1) == 0).ToList()) thumbs.Remove(k); DispPage();
             Task.Run(() =>
             {
-                try { for (int i = 0; i < Link.Images && gen == loadGen; i++) if ((mask >> i & 1) != 0) { string n; var d = Link.GetImage(i, out n); if (d == null) continue; var b = ImageDlg.From565(d); int k = i; App.UI(() => { thumbs[k] = b; thumbNames[k] = n; }); } } catch (Exception e) { Log.Write("Bilder: " + e.Message); }
+                try { for (int i = 0; i < Link.Images && gen == loadGen; i++) if ((mask >> i & 1) != 0) { string n; var d = Link.GetImage(i, out n); if (d == null) continue; BitmapSource b; if (Link.Kind[i] == 1) { byte[] pl; List<int> pm; var fr = Anim.Unpack(Link.GetAnim(i), out pl, out pm); if (fr.Count == 0) continue; b = Anim.Show(fr[fr.Count * 2 / 3], pl); } else b = Link.Kind[i] == 2 ? BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgr32, null, new byte[4], 4) : ImageDlg.From565(d); if (!b.IsFrozen) b.Freeze(); int k = i; App.UI(() => { thumbs[k] = b; thumbNames[k] = n; }); } if (gen == loadGen && Link.On && mask == Link.ImageMask) Link.PruneCache(); } catch (Exception e) { Log.Write("Bilder: " + e.Message); }
                 App.UI(() => { if (gen != loadGen) return; loading = false; DispPage(); });
             });
         }
@@ -100,15 +105,51 @@ namespace PadStudio
         {
             if (thumbs.ContainsKey(imgSel) && Dlg.Ask(L.T("img_over"), L.T("yes"), L.T("no")) != 0) return;
             var d = new Microsoft.Win32.OpenFileDialog { Filter = "Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.ico|*.*|*.*", InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures) }; if (d.ShowDialog(this) != true) return;
+            if (d.FileName.EndsWith(".gif", StringComparison.OrdinalIgnoreCase)) { Anim.Source gs = null; try { gs = Anim.LoadGif(d.FileName); } catch { Dlg.Info(L.T("img_bad")); return; } if (gs != null) { if (!AnimOk()) return; var gd = new GifDlg(gs, System.IO.Path.GetFileNameWithoutExtension(d.FileName), Link.FreeFor(imgSel).Count) { Owner = this }; if (gd.ShowDialog() == true && gd.Result != null) Upload(imgSel, gd.Result, gd.ImageName, true); return; } }
             BitmapSource b; try { b = ImageDlg.Load(d.FileName); } catch { Dlg.Info(L.T("img_bad")); return; }
             var w = new ImageDlg(b, System.IO.Path.GetFileNameWithoutExtension(d.FileName)) { Owner = this }; if (w.ShowDialog() == true) Upload(imgSel, w.Result, w.ImageName);
         }
-        void Upload(int slot, byte[] px, string name)
+        bool AnimOk() { if (Link.Fw >= new Version(1, 5)) return true; Dlg.Info(L.T("gif_fw")); return false; }
+        void MakeImage()
+        {
+            if (!AnimOk() || thumbs.ContainsKey(imgSel) && Dlg.Ask(L.T("img_over"), L.T("yes"), L.T("no")) != 0) return; var c = Dev.Rgb(P.Color);
+            var d = new MakeDlg(Link.FreeFor(imgSel).Count, P.Name, Color.FromRgb(c[0], c[1], c[2])) { Owner = this }; if (d.ShowDialog() == true && d.Result != null) Upload(imgSel, d.Result, d.ImageName, true);
+        }
+        FrameworkElement Choice(string[] keys, int sel, Action<int> set) { var w = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) }; for (int i = 0; i < keys.Length; i++) { int k = i; var b = Btn(keys[i], () => set(k), i == sel); w.Children.Add(b); } return w; }
+        internal FrameworkElement ClockCard()
+        {
+            var im = new Image { Width = 320, Height = 160, Stretch = Stretch.Fill }; RenderOptions.SetBitmapScalingMode(im, BitmapScalingMode.NearestNeighbor); int pg = 0; var hw = Live.Demo;
+            Action show = () => { var on = Live.Pages.Where(p => (V.ClockPages & p) != 0).DefaultIfEmpty(1).ToArray(); var pal = Live.MakePalette(V.ClockStyle); im.Source = Anim.Show(new Anim.Mapper(pal, 7, 0).Map(Live.Draw(V.ClockStyle, on[pg++ % on.Length], DateTime.Now, hw, V.ClockSeconds)), pal); };
+            show(); var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) }; t.Tick += (s, e) => { if (!im.IsVisible) { t.Stop(); return; } show(); }; im.IsVisibleChanged += (s, e) => { if (im.IsVisible && !App.TestMode) t.Start(); }; im.Unloaded += (s, e) => t.Stop();
+            var g = new Grid(); g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); g.ColumnDefinitions.Add(new ColumnDefinition()); g.Children.Add(new Border { BorderBrush = B("Line"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(3), Background = Brushes.Black, Child = im, VerticalAlignment = VerticalAlignment.Top });
+            var p2 = new StackPanel { Margin = new Thickness(24, 0, 0, 0) }; Grid.SetColumn(p2, 1); g.Children.Add(p2); p2.Children.Add(Choice(new[] { "c_s0", "c_s1", "c_s2" }, V.ClockStyle, i => { V.ClockStyle = i; C.Save(); DispPage(); }));
+            var w = new WrapPanel(); foreach (var q in Live.Pages) { int k = q; var c = Check("c_p" + k, (V.ClockPages & k) != 0, v => { V.ClockPages = v ? V.ClockPages | k : V.ClockPages & ~k; if (V.ClockPages == 0) V.ClockPages = 1; C.Save(); DispPage(); }); ((FrameworkElement)c).Margin = new Thickness(0, 4, 22, 4); w.Children.Add(c); } p2.Children.Add(w);
+            p2.Children.Add(Slide("c_sec", 3, 30, V.ClockSec, " s", v => { V.ClockSec = v; C.Save(); })); p2.Children.Add(Check("c_seconds", V.ClockSeconds, v => { V.ClockSeconds = v; C.Save(); DispPage(); }));
+            bool hi = App.TestMode || Hw.ReadHwInfo() != null; var n = new TextBlock { Text = L.T(hi ? "hw_ok" : "hw_no"), Style = St("D"), Foreground = B(hi ? "Green" : "Amber"), Margin = new Thickness(0, 12, 0, 0) }; return Card(Head("c_title"), Sub("c_d"), g, n);
+        }
+
+        // ---------- Geräte ----------
+        static readonly string[][] DevList = {
+            new[] { "SmartKeyBoard_X3_LCD", "dv_n1", "ok", "1189:8890" }, new[] { "CH57x-Pads", "dv_n2", "part", "1189:8830,1189:8831,1189:8832,1189:8833,1189:8840,1189:8842,1189:8850,1189:8851,514C:*" }, new[] { "Elgato Stream Deck", "dv_n3", "plan", "0FD9:*" }, new[] { "Ajazz AKP153 / Mirabox 293S", "dv_n4", "plan", "5548:*,0300:*,6602:*,6603:*" }, new[] { "Ajazz AKP03 / Mirabox N3", "dv_n5", "plan", "" }, new[] { "QMK / VIA, Adafruit MacroPad", "dv_n6", "plan", "239A:*" } };
+        static List<string> UsbIds() { var r = new List<string>(); try { foreach (var bus in new[] { "HID", "USB" }) using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\" + (bus == "HID" ? "HidUsb" : "usbccgp") + @"\Enum")) if (k != null) foreach (var n in k.GetValueNames()) { var m = System.Text.RegularExpressions.Regex.Match(k.GetValue(n) as string ?? "", "VID_([0-9A-F]{4})&PID_([0-9A-F]{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase); if (m.Success) r.Add((m.Groups[1].Value + ":" + m.Groups[2].Value).ToUpperInvariant()); } } catch (Exception e) { Log.Write("Geräte: " + e.Message); } return r.Distinct().ToList(); }
+        void DevPage()
+        {
+            if (PG.Visibility != Visibility.Visible) { Devs.Children.Clear(); return; }
+            Devs.Children.Clear(); Devs.Children.Add(Head("nav_dev", 24)); var ids = UsbIds(); var l = new StackPanel();
+            foreach (var d in DevList)
+            {
+                bool here = d[3] != "" && d[3].Split(',').Any(x => ids.Any(i => x.EndsWith(":*") ? i.StartsWith(x.Substring(0, 5)) : i == x)); if (d[2] == "ok") here = Link.On; var g = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
+                var st = new Border { Background = B(d[2] == "ok" ? "Green" : d[2] == "part" ? "Amber" : "Panel2"), CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 4, 12, 5), MinWidth = 130, VerticalAlignment = VerticalAlignment.Top, Child = new TextBlock { Text = L.T("dv_" + d[2]), FontSize = 13, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Foreground = d[2] == "plan" ? B("Fg") : Brushes.Black } }; DockPanel.SetDock(st, Dock.Right); g.Children.Add(st);
+                var t = new StackPanel { Margin = new Thickness(0, 0, 20, 0) }; var hd = new WrapPanel(); hd.Children.Add(new TextBlock { Text = d[0], FontSize = 16, FontWeight = FontWeights.SemiBold }); if (here) hd.Children.Add(new TextBlock { Text = "●  " + L.T("dv_here"), Foreground = B("Green"), Margin = new Thickness(14, 2, 0, 0) }); t.Children.Add(hd); t.Children.Add(new TextBlock { Text = L.T(d[1]), Style = St("D"), Margin = new Thickness(0, 3, 0, 0) }); g.Children.Add(t); l.Children.Add(new Border { BorderBrush = B("Line"), BorderThickness = new Thickness(0, l.Children.Count == 0 ? 0 : 1, 0, 0), Padding = new Thickness(0, 0, 0, 12), Child = g });
+            }
+            Devs.Children.Add(Card(Head("dv_title"), Sub("dv_d"), l)); var ask = Btn("dv_ask", () => { try { System.Diagnostics.Process.Start("https://github.com/ademtasdemir-dev/lagzero-pad-studio/issues"); } catch { } }); ask.HorizontalAlignment = HorizontalAlignment.Left; Devs.Children.Add(Card(Head("dv_more"), Sub("dv_more_d"), ask));
+        }
+        void Upload(int slot, byte[] px, string name, bool anim = false)
         {
             moving = true; upText = L.T("img_up"); DispPage();
             Task.Run(() =>
             {
-                Exception err = null; int last = -10; try { Link.PutImage(slot, px, name, p => { if (p - last < 9 && p < 100) return; last = p; App.UI(() => { upText = L.T("img_up") + " " + p + " %"; DispPage(); }); }); } catch (Exception e) { err = e; }
+                Exception err = null; int last = -10; Action<int, byte[], string, Action<int>> put = Link.PutImage; if (anim) put = Link.PutAnim; try { put(slot, px, name, p => { if (p - last < 9 && p < 100) return; last = p; App.UI(() => { upText = L.T("img_up") + " " + p + " %"; DispPage(); }); }); } catch (Exception e) { err = e; }
                 App.UI(() => { moving = false; upText = null; DispPage(); if (err != null) Dlg.Info(L.T("failed") + " " + (err.InnerException ?? err).Message); });
             });
         }

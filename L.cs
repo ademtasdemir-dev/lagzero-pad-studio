@@ -34,6 +34,70 @@ save_pad | Gespeichert | Kaydedildi | Saved
 vs_chip | Drehschritt: ± {0} % | Ses adımı: ± %{0} | Volume step: ± {0} %
 vs_title | Lautstärke pro Dreh-Schritt | Her çevirme adımında ses | Volume per knob step
 vs_d | Gilt überall, wo Tasten oder Knopf die Lautstärke ändern. 1, 5 und 10 % brauchen Pad Studio im Hintergrund. Ohne das Programm geht es in 2-%-Schritten von Windows, bei 5 und 10 % entsprechend mehrere. | Tuş veya düğmenin sesi değiştirdiği her yerde geçerli. %1, %5 ve %10 için arka planda Pad Studio gerekir. Program yoksa Windows’un %2’lik adımları kullanılır, %5 ve %10’da birkaç adım birden. | Applies wherever keys or knob change the volume. 1, 5 and 10 % need Pad Studio in the background. Without it, Windows’ own 2 % steps are used, several at once for 5 and 10 %.
+nav_dev | Geräte | Cihazlar | Devices
+d_clock | Uhr & Sensoren | Saat ve sensörler | Clock & sensors
+v_title | Stil der Musik-Anzeige | Müzik göstergesi stili | Music display style
+v_d | Gilt für alle Profile mit Audio-Visualisierung. Die Farbe kommt vom Profil. | Ses görselleştirmeli tüm profiller için geçerli. Renk profilden gelir. | Applies to all profiles with the audio visualiser. The colour comes from the profile.
+v_0 | Welle | Dalga | Wave
+v_1 | Feine Linien | İnce çizgiler | Fine lines
+v_2 | Balken | Çubuklar | Bars
+c_title | Uhr und Sensoren | Saat ve sensörler | Clock and sensors
+c_d | Wechselt zwischen den angehakten Anzeigen. Pad Studio muss laufen, sonst zeigt das Pad seine einfache Uhr. | İşaretli ekranlar arasında geçiş yapar. Pad Studio açık olmalı, yoksa pad kendi sade saatini gösterir. | Switches between the ticked displays. Pad Studio must be running, otherwise the pad shows its plain clock.
+c_s0 | Klappuhr | Kapaklı saat | Flip clock
+c_s1 | Aurora | Aurora | Aurora
+c_s2 | Neon | Neon | Neon
+c_p1 | Uhr | Saat | Clock
+c_p2 | CPU | CPU | CPU
+c_p4 | Grafikkarte | Ekran kartı | Graphics card
+c_p8 | RAM | RAM | RAM
+c_p16 | Spiel: FPS und 1 % Low | Oyun: FPS ve %1 Low | Game: FPS and 1 % low
+c_sec | Wechsel alle | Değişim aralığı | Switch every
+c_seconds | Sekunden als Balken zeigen | Saniyeleri çubukla göster | Show seconds as a bar
+hw_used | belegt | kullanımda | in use
+hw_load | Last | Yük | Load
+hw_frame | Bildzeit | Kare süresi | Frame time
+hw_ok | HWiNFO ist verbunden: alle Werte verfügbar. FPS erscheint, sobald HWiNFO sie misst. | HWiNFO bağlı: tüm değerler hazır. HWiNFO ölçünce FPS görünür. | HWiNFO is connected: all values available. FPS appears as soon as HWiNFO measures it.
+hw_no | Für CPU-Temperatur und FPS fehlt HWiNFO. Dort unter „Settings“ den Haken bei „Shared Memory Support“ setzen. In der kostenlosen Version schaltet er sich nach 12 Stunden wieder ab. Grafikkarte, Takt, Last und RAM gehen auch ohne. | CPU sıcaklığı ve FPS için HWiNFO gerekli. Orada „Settings“ altında „Shared Memory Support“ kutusunu işaretle. Ücretsiz sürümde 12 saat sonra kapanır. Ekran kartı, frekans, yük ve RAM onsuz da çalışır. | CPU temperature and FPS need HWiNFO. Tick “Shared Memory Support” under “Settings” there. In the free version it switches off again after 12 hours. Graphics card, clock, load and RAM work without it.
+gif_title | GIF zuschneiden | GIF’i kırp | Crop GIF
+gif_d | Links ziehen und zoomen. Rechts siehst du, wie es auf dem Pad aussieht. | Solda sürükle ve yakınlaştır. Sağda pad’deki görünümü var. | Drag and zoom on the left. The right side shows how it looks on the pad.
+gif_prev | So sieht es auf dem Pad aus | Pad’de böyle görünür | How it looks on the pad
+gif_start | Anfang | Başlangıç | Start
+gif_len | Länge | Uzunluk | Length
+gif_fps | Tempo | Akıcılık | Smoothness
+gif_pps | Bilder/s | kare/sn | frames/s
+gif_soft | Weichere Farbverläufe (braucht mehr Platz) | Daha yumuşak renk geçişleri (daha çok yer) | Smoother colour gradients (needs more space)
+gif_auto | Automatisch passend | Otomatik sığdır | Fit automatically
+gif_calc | Wird berechnet … | Hesaplanıyor … | Calculating …
+gif_fits | Passt: braucht {0} von {1} freien Plätzen. | Sığıyor: {1} boş yerden {0} tanesi gerekli. | Fits: needs {0} of {1} free slots.
+gif_big | Zu groß: braucht {0} Plätze, frei sind {1}. Kürzer machen oder andere Bilder löschen. | Çok büyük: {0} yer gerekli, {1} boş. Kısalt veya başka resimleri sil. | Too big: needs {0} slots, {1} are free. Make it shorter or delete other pictures.
+gif_part | gehört zu\nGIF auf Platz {0} | {0}. yerdeki\nGIF’e ait | part of the\nGIF in slot {0}
+gif_fw | Dafür braucht das Pad die Firmware 1.5. Bitte unter „Pad“ aktualisieren. | Bunun için pad’de yazılım 1.5 gerekli. „Pad“ sayfasından güncelle. | The pad needs firmware 1.5 for this. Please update it under “Pad”.
+mk_btn | Animation erstellen … | Animasyon oluştur … | Create animation …
+mk_title | Animation erstellen | Animasyon oluştur | Create animation
+mk_d | Pad Studio zeichnet eine Animation, die in Dauerschleife läuft. | Pad Studio sürekli dönen bir animasyon çizer. | Pad Studio draws an animation that loops forever.
+mk_logo | Symbol und Schriftzug | Simge ve yazı | Icon and lettering
+mk_film | Filmklappe | Film klaketi | Clapperboard
+mk_icon | Symbol von einem Programm auf diesem PC | Bu bilgisayardaki bir programın simgesi | Icon of a program on this PC
+mk_none | Auf diesem PC nicht installiert | Bu bilgisayarda kurulu değil | Not installed on this PC
+mk_file | Anderes Programm oder Bild … | Başka program veya resim … | Other program or picture …
+mk_noicon | Ohne Symbol | Simgesiz | No icon
+mk_t1 | Text | Yazı | Text
+mk_t2 | Zweite Zeile (freiwillig) | İkinci satır (isteğe bağlı) | Second line (optional)
+dv_title | Welche Geräte kann Pad Studio? | Pad Studio hangi cihazları destekler? | Which devices does Pad Studio support?
+dv_d | Pad Studio soll mit der Zeit mehr Geräte können. Hier siehst du, was heute läuft und was als Nächstes möglich ist. | Pad Studio zamanla daha çok cihaz destekleyecek. Bugün çalışanlar ve sırada olabilecekler burada. | Pad Studio is meant to learn more devices over time. Here you see what works today and what is possible next.
+dv_ok | Läuft | Çalışıyor | Works
+dv_part | Teilweise | Kısmen | Partly
+dv_plan | Geplant | Planlandı | Planned
+dv_here | angeschlossen | bağlı | connected
+dv_n1 | 3 Tasten, Knopf, Display, LEDs. Mit eigener LAGZERO-Firmware, alle Funktionen. | 3 tuş, düğme, ekran, LED. Kendi LAGZERO yazılımıyla tüm işlevler. | 3 keys, knob, display, LEDs. With its own LAGZERO firmware, all features.
+dv_n2 | Günstige Pads mit 3 bis 16 Tasten und Knöpfen aus derselben Chip-Familie. Heute geht nur das Modell 1189:8890, die anderen brauchen eine Anpassung und ein Testgerät. | Aynı çip ailesinden 3–16 tuşlu ucuz padler. Bugün sadece 1189:8890 çalışır, diğerleri uyarlama ve test cihazı ister. | Cheap pads with 3 to 16 keys and knobs from the same chip family. Today only model 1189:8890 works, the others need adapting and a test device.
+dv_n3 | Tasten mit Display. Das USB-Protokoll ist bekannt, die Firmware bleibt original. | Ekranlı tuşlar. USB protokolü biliniyor, yazılımı orijinal kalır. | Keys with displays. The USB protocol is known, the firmware stays original.
+dv_n4 | 15 Display-Tasten. Es gibt offene Beschreibungen des Protokolls. | 15 ekranlı tuş. Protokolün açık anlatımları var. | 15 display keys. Open descriptions of the protocol exist.
+dv_n5 | 6 Display-Tasten und 3 Knöpfe. Gleiche Familie wie oben. | 6 ekranlı tuş ve 3 düğme. Yukarıdakiyle aynı aile. | 6 display keys and 3 knobs. Same family as above.
+dv_n6 | Offene Tastatur-Firmware für viele Selbstbau-Pads. | Birçok el yapımı pad için açık klavye yazılımı. | Open keyboard firmware for many self-built pads.
+dv_more | Dein Gerät fehlt? | Cihazın yok mu? | Is your device missing?
+dv_more_d | Schreib auf GitHub Name, Foto und USB-Nummer (VID und PID aus dem Geräte-Manager). | GitHub’a adını, fotoğrafını ve USB numarasını yaz (Aygıt Yöneticisi’nden VID ve PID). | Post the name, a photo and the USB number (VID and PID from Device Manager) on GitHub.
+dv_ask | Gerät auf GitHub vorschlagen | GitHub’da cihaz öner | Suggest a device on GitHub
 nav_keys | Kürzel | Kısayollar | Shortcuts
 kb_menu | Doppelklick auf den Knopf öffnet das Profilmenü | Düğmeye çift basınca profil menüsü açılsın | Double press on the knob opens the profile menu
 kb_menu_d | Im Menü: Taste 1 = zurück, Taste 3 = weiter, Taste 2 = OK. Schalte das hier aus, wenn du den Doppelklick lieber selbst belegen willst. Das gilt für alle Profile. | Menüde: tuş 1 = geri, tuş 3 = ileri, tuş 2 = tamam. Çift basışı kendin atamak istersen burayı kapat. Tüm profiller için geçerli. | In the menu: key 1 = back, key 3 = next, key 2 = OK. Switch this off if you would rather assign the double press yourself. Applies to all profiles.
@@ -237,7 +301,7 @@ d_i2 | Diashow | Slayt gösterisi | Slideshow
 d_i3 | Schwarz (Licht aus) | Siyah (ışık kapalı) | Black (light off)
 d_i4 | Uhr | Saat | Clock
 d_i5 | Audio-Visualisierung (live) | Ses görselleştirme (canlı) | Audio visualiser (live)
-vis_d | Balken bewegen sich zum Ton deines PCs. Ohne Ton erscheint das Pausenbild. Pad Studio muss laufen. | Çubuklar bilgisayarın sesine göre hareket eder. Ses yokken bekleme resmi görünür. Pad Studio açık olmalı. | Bars move to your PC’s sound. Without sound the idle picture appears. Pad Studio must be running.
+vis_d | Die Anzeige bewegt sich zum Ton deines PCs. Ohne Ton erscheint das Pausenbild. Pad Studio muss laufen. | Çubuklar bilgisayarın sesine göre hareket eder. Ses yokken bekleme resmi görünür. Pad Studio açık olmalı. | Bars move to your PC’s sound. Without sound the idle picture appears. Pad Studio must be running.
 spotify | Spotify: öffnen, Play / Pause | Spotify: aç, oynat / duraklat | Spotify: open, play / pause
 spot_d | Ist Spotify zu, wird es geöffnet und spielt los. Läuft es schon, wird nur Play oder Pause gedrückt, ohne dass das Fenster aufgeht. | Spotify kapalıysa açılır ve çalmaya başlar. Açıksa sadece oynat / duraklat yapılır, pencere öne gelmez. | If Spotify is closed, it opens and starts playing. If it is already running, only play or pause is pressed, without bringing up the window.
 spot_no | Spotify nicht gefunden | Spotify bulunamadı | Spotify not found
