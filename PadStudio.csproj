@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>LAGZERO Pad Studio</AssemblyName>
+    <RootNamespace>PadStudio</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.5.0</Version>
+    <Company>LAGZERO</Company>
+    <Product>LAGZERO Pad Studio</Product>
+    <Authors>Adem Tasdemir</Authors>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" /><Reference Include="System.Web.Extensions" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Resource Include="app.ico" />
+    <Resource Include="logo.png" />
+    <Resource Include="pins.png" />
+    <Resource Include="bild\gehaeuse.jpg" /><Resource Include="bild\taste.png" /><Resource Include="bild\knopf.png" />
+    <Resource Include="docs\tasten.jpg" /><Resource Include="docs\profilmenue.jpg" /><Resource Include="docs\audio.jpg" /><Resource Include="docs\rettung.jpg" />
+    <Resource Include="fw\lagzero-pad.bin" /><Resource Include="fw\lagzero-pad-komplett.bin" /><Resource Include="fw\wchisp.exe" />
+  </ItemGroup>
+</Project>
+
