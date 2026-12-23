@@ -20,7 +20,7 @@ namespace PadStudio
         public static bool UserPause, GameRunning; public static Pad.State PadState; public static int Effective;
         public static event Action Changed; public static event Action<string, bool> PadEvent;
         public static bool Wizard;
-        static WF.NotifyIcon tray; static MainWindow win; static Osd osd; static Mutex mutex; static bool hinted;
+        static WF.NotifyIcon tray; static MainWindow win; static Osd osd; static Mutex mutex;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -64,7 +64,7 @@ namespace PadStudio
             if (a == null || a.Empty) return;
             Acts.Post(a);
             if (Cfg.Osd && a.Type != "appvol" && !(a.Type == "system" && (a.Value.EndsWith("profile") || a.Value == "screenshot")) && !(a.Type == "media" && a.Value.StartsWith("vol")))
-                UI(() => osd.Pop(Describe(a)));
+                UI(() => osd.Pop(Describe(a), false, a));
         }
         public static void MusicState() { Sound.WantBars = Link.On && (Cfg.Dev.IdleMode == 5 || Cfg.Profiles[Math.Min(Effective, Cfg.Profiles.Count - 1)].Image == Link.Vis); Sound.Music(Link.On && (Cfg.Dev.LedMode == 6 || Sound.WantBars) && !Quitting); }
         static void LinkChanged()
@@ -124,7 +124,6 @@ namespace PadStudio
         [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool SetProcessWorkingSetSize(IntPtr p, IntPtr a, IntPtr b);
         /// <summary>Im Hintergrund: Fenster ist weg, Speicher an Windows zurückgeben.</summary>
         static void Slim(int sec) { var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(sec) }; t.Tick += (s, e) => { t.Stop(); if (win != null) return; GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); using (var p = Process.GetCurrentProcess()) SetProcessWorkingSetSize(p.Handle, (IntPtr)(-1), (IntPtr)(-1)); }; t.Start(); }
-        public static void Hidden() { if (!hinted && tray != null) { hinted = true; tray.ShowBalloonTip(3000, "LAGZERO Pad Studio", L.T("tray_hint"), WF.ToolTipIcon.None); } }
         public static bool Quitting;
         public static void Quit()
         {
@@ -146,19 +145,19 @@ namespace PadStudio
     // ---------- Einblendung ----------
     public class Osd : Window
     {
-        readonly TextBlock t = new TextBlock { FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 600 };
+        readonly TextBlock t = new TextBlock { FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 600, VerticalAlignment = VerticalAlignment.Center }; readonly ContentControl ic = new ContentControl { Focusable = false };
         readonly DispatcherTimer d = new DispatcherTimer();
         public Osd()
         {
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; Topmost = true; ShowInTaskbar = false; ShowActivated = false; Focusable = false; IsHitTestVisible = false; SizeToContent = SizeToContent.WidthAndHeight; FontFamily = new FontFamily("Segoe UI");
-            Content = new Border { Background = new SolidColorBrush(Color.FromArgb(235, 21, 23, 29)), BorderBrush = (Brush)Application.Current.Resources["Red"], BorderThickness = new Thickness(0, 0, 0, 3), CornerRadius = new CornerRadius(10), Padding = new Thickness(26, 13, 26, 13), Child = t };
+            Content = new Border { Background = new SolidColorBrush(Color.FromArgb(235, 21, 23, 29)), BorderBrush = (Brush)Application.Current.Resources["Red"], BorderThickness = new Thickness(0, 0, 0, 3), CornerRadius = new CornerRadius(12), Padding = new Thickness(18, 12, 26, 12), Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { ic, t } } };
             SourceInitialized += (s, e) => { var h = new WindowInteropHelper(this).Handle; Native.SetWindowLong(h, -20, Native.GetWindowLong(h, -20) | 0x08000000 | 0x20 | 0x80); };
             d.Tick += (s, e) => { d.Stop(); Hide(); };
         }
-        public void Pop(string s, bool slow = false)
+        public void Pop(string s, bool slow = false, Act a0 = null)
         {
             if (App.TestMode && Left > -10000) return;
-            t.Text = s; if (!IsVisible) Show(); UpdateLayout();
+            t.Text = s; ic.Content = a0 == null ? null : MainWindow.Tile(MainWindow.IconOf(a0), MainWindow.ColOf(a0.Type), "", 46); ic.Margin = new Thickness(a0 == null ? 8 : 0, 0, a0 == null ? 0 : 14, 0); if (!IsVisible) Show(); UpdateLayout();
             var a = SystemParameters.WorkArea; if (!App.TestMode) { Left = a.Left + (a.Width - ActualWidth) / 2; Top = a.Bottom - ActualHeight - 70; }
             d.Stop(); d.Interval = TimeSpan.FromMilliseconds(slow ? 4000 : 1100); d.Start();
         }

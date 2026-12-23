@@ -129,20 +129,57 @@ namespace PadStudio
         }
 
         // ---------- Geräte ----------
-        static readonly string[][] DevList = {
-            new[] { "SmartKeyBoard_X3_LCD", "dv_n1", "ok", "1189:8890" }, new[] { "CH57x-Pads", "dv_n2", "part", "1189:8830,1189:8831,1189:8832,1189:8833,1189:8840,1189:8842,1189:8850,1189:8851,514C:*" }, new[] { "Elgato Stream Deck", "dv_n3", "plan", "0FD9:*" }, new[] { "Ajazz AKP153 / Mirabox 293S", "dv_n4", "plan", "5548:*,0300:*,6602:*,6603:*" }, new[] { "Ajazz AKP03 / Mirabox N3", "dv_n5", "plan", "" }, new[] { "QMK / VIA, Adafruit MacroPad", "dv_n6", "plan", "239A:*" } };
-        static List<string> UsbIds() { var r = new List<string>(); try { foreach (var bus in new[] { "HID", "USB" }) using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\" + (bus == "HID" ? "HidUsb" : "usbccgp") + @"\Enum")) if (k != null) foreach (var n in k.GetValueNames()) { var m = System.Text.RegularExpressions.Regex.Match(k.GetValue(n) as string ?? "", "VID_([0-9A-F]{4})&PID_([0-9A-F]{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase); if (m.Success) r.Add((m.Groups[1].Value + ":" + m.Groups[2].Value).ToUpperInvariant()); } } catch (Exception e) { Log.Write("Geräte: " + e.Message); } return r.Distinct().ToList(); }
-        void DevPage()
+        /// <summary>Geräteliste aus geraete.txt: „# Gruppe | Stand | Seite“, darunter „Name | Ausstattung | Seite | USB-Nummern“.</summary>
+        internal class DevRow { public string Group, State, Name, Spec, Url, Ids, Price = ""; }
+        internal static readonly List<DevRow> DevAll = LoadDevs(); internal static List<string> TestIds;
+        static List<DevRow> LoadDevs()
         {
-            if (PG.Visibility != Visibility.Visible) { Devs.Children.Clear(); return; }
-            Devs.Children.Clear(); Devs.Children.Add(Head("nav_dev", 24)); var ids = UsbIds(); var l = new StackPanel();
-            foreach (var d in DevList)
+            var r = new List<DevRow>(); string gr = "", st = "";
+            using (var s = new StreamReader(Application.GetResourceStream(new Uri("pack://application:,,,/geraete.txt")).Stream, System.Text.Encoding.UTF8))
+                for (string z; (z = s.ReadLine()) != null;)
+                {
+                    if (z.Trim() == "") continue; bool h = z.StartsWith("# "); var t = (h ? z.Substring(2) : z).Split('|').Select(x => x.Trim()).ToArray();
+                    if (h) { gr = t[0]; st = t[1]; } else r.Add(new DevRow { Group = gr, State = st, Name = t[0], Spec = t[1], Url = t[2], Ids = t.Length > 3 ? t[3] : "", Price = t.Length > 4 ? t[4] : "" });
+                }
+            return r;
+        }
+        internal static string DevSpec(string s)
+        {
+            var r = new List<string>();
+            foreach (var x in s.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
             {
-                bool here = d[3] != "" && d[3].Split(',').Any(x => ids.Any(i => x.EndsWith(":*") ? i.StartsWith(x.Substring(0, 5)) : i == x)); if (d[2] == "ok") here = Link.On; var g = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
-                var st = new Border { Background = B(d[2] == "ok" ? "Green" : d[2] == "part" ? "Amber" : "Panel2"), CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 4, 12, 5), MinWidth = 130, VerticalAlignment = VerticalAlignment.Top, Child = new TextBlock { Text = L.T("dv_" + d[2]), FontSize = 13, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Foreground = d[2] == "plan" ? B("Fg") : Brushes.Black } }; DockPanel.SetDock(st, Dock.Right); g.Children.Add(st);
-                var t = new StackPanel { Margin = new Thickness(0, 0, 20, 0) }; var hd = new WrapPanel(); hd.Children.Add(new TextBlock { Text = d[0], FontSize = 16, FontWeight = FontWeights.SemiBold }); if (here) hd.Children.Add(new TextBlock { Text = "●  " + L.T("dv_here"), Foreground = B("Green"), Margin = new Thickness(14, 2, 0, 0) }); t.Children.Add(hd); t.Children.Add(new TextBlock { Text = L.T(d[1]), Style = St("D"), Margin = new Thickness(0, 3, 0, 0) }); g.Children.Add(t); l.Children.Add(new Border { BorderBrush = B("Line"), BorderThickness = new Thickness(0, l.Children.Count == 0 ? 0 : 1, 0, 0), Padding = new Thickness(0, 0, 0, 12), Child = g });
+                var m = System.Text.RegularExpressions.Regex.Match(x, "^([0-9][0-9d/]*?)?([a-z]+)$"); if (!m.Success) continue; var n = m.Groups[1].Value.Replace("d", ""); var k = m.Groups[2].Value;
+                r.Add(n == "" ? L.T("ds_" + k) : n + " " + L.T("ds_" + k + (n == "1" ? "1" : "n")));
             }
-            Devs.Children.Add(Card(Head("dv_title"), Sub("dv_d"), l)); var ask = Btn("dv_ask", () => { try { System.Diagnostics.Process.Start("https://github.com/ademtasdemir-dev/lagzero-pad-studio/issues"); } catch { } }); ask.HorizontalAlignment = HorizontalAlignment.Left; Devs.Children.Add(Card(Head("dv_more"), Sub("dv_more_d"), ask));
+            return string.Join(", ", r);
+        }
+        static bool Has(string want, List<string> ids) { return want != "" && want.Split(',').Any(ids.Contains); }
+        static List<string> UsbIds() { var r = new List<string>(); try { foreach (var bus in new[] { "HID", "USB" }) using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\" + (bus == "HID" ? "HidUsb" : "usbccgp") + @"\Enum")) if (k != null) foreach (var n in k.GetValueNames()) { var m = System.Text.RegularExpressions.Regex.Match(k.GetValue(n) as string ?? "", "VID_([0-9A-F]{4})&PID_([0-9A-F]{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase); if (m.Success) r.Add((m.Groups[1].Value + ":" + m.Groups[2].Value).ToUpperInvariant()); } } catch (Exception e) { Log.Write("Geräte: " + e.Message); } return r.Distinct().ToList(); }
+        static void Open(string url) { try { System.Diagnostics.Process.Start(url); } catch (Exception e) { Log.Write("Link: " + e.Message); } }
+        Border Badge(string st) { return new Border { Background = B(st == "ok" ? "Green" : st == "part" ? "Amber" : "Panel2"), CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 4, 12, 5), MinWidth = 130, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right, Child = new TextBlock { Text = L.T("dv_" + st), FontSize = 13, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Foreground = st == "ok" || st == "part" ? Brushes.Black : B("Fg") } }; }
+        FrameworkElement DevLine(string name, string text, string url, string key, bool here, bool first, string badge = null, string spec = null, string price = null)
+        {
+            var g = new DockPanel(); FrameworkElement right;
+            if (badge != null) right = Badge(badge);
+            else if (url == "") right = new TextBlock { Text = L.T("dv_nolink"), Style = St("D"), VerticalAlignment = VerticalAlignment.Center };
+            else { var b = new Button { Content = L.T(key), ToolTip = url, VerticalAlignment = VerticalAlignment.Center }; b.Click += (s, e) => Open(url); right = b; }
+            DockPanel.SetDock(right, Dock.Right); g.Children.Add(right); if (!string.IsNullOrEmpty(price)) { var pt = new TextBlock { Text = Money(price), FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = B("Green"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0), TextWrapping = TextWrapping.NoWrap }; DockPanel.SetDock(pt, Dock.Right); g.Children.Add(pt); }
+            if (spec != null) g.Children.Add(At(Mini(spec, 104, 62), 0, 0, 18, 0));
+            var t = new StackPanel { Margin = new Thickness(0, 0, 20, 0), VerticalAlignment = VerticalAlignment.Center }; var hd = new WrapPanel(); hd.Children.Add(new TextBlock { Text = name, FontSize = 16, FontWeight = FontWeights.SemiBold }); if (here) hd.Children.Add(new TextBlock { Text = "●  " + L.T("dv_here"), Foreground = B("Green"), Margin = new Thickness(14, 2, 0, 0) }); t.Children.Add(hd);
+            if (text != "") t.Children.Add(new TextBlock { Text = text, Style = St("D"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) }); g.Children.Add(t);
+            return new Border { BorderBrush = B("Line"), BorderThickness = new Thickness(0, first ? 0 : 1, 0, 0), Padding = new Thickness(0, 10, 0, 10), Child = g };
+        }
+        static string LinkKey(DevRow d) { return DevAll.Count(x => x.Url == d.Url) > 1 || new Uri(d.Url + "x").AbsolutePath == "/x" ? "dv_site" : "dv_page"; }
+        internal TextBox DevFind; internal StackPanel DevOut;
+        void DevFill(List<string> ids)
+        {
+            DevOut.Children.Clear(); var q = DevFind.Text.Trim();
+            foreach (var gr in DevAll.Where(d => q == "" || (d.Group + " " + d.Name + " " + DevSpec(d.Spec)).IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0).GroupBy(d => d.Group))
+            {
+                var h = new DockPanel { Margin = new Thickness(0, 22, 0, 4) }; var bd = Badge(gr.First().State); DockPanel.SetDock(bd, Dock.Right); h.Children.Add(bd); h.Children.Add(new TextBlock { Text = gr.Key, FontSize = 19, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center }); DevOut.Children.Add(h);
+                foreach (var d in gr) DevOut.Children.Add(DevLine(d.Name, DevSpec(d.Spec), d.Url, d.Url == "" ? "" : LinkKey(d), Has(d.Ids, ids), false, null, d.Spec, d.Price));
+            }
+            if (DevOut.Children.Count == 0) DevOut.Children.Add(new TextBlock { Text = L.T("dv_none"), Style = St("D"), Margin = new Thickness(0, 12, 0, 0) });
         }
         void Upload(int slot, byte[] px, string name, bool anim = false)
         {

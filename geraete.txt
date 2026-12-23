@@ -1,0 +1,119 @@
+# Elgato | plan | https://www.elgato.com/us/en/s/explore-stream-deck
+Stream Deck (MK.2) | 15d | https://www.elgato.com/de/de/p/stream-deck | 0FD9:0080 | 119.99 EUR
+Stream Deck Scissor Keys | 15d | https://www.elgato.com/de/de/p/stream-deck-scissor-keys | 0FD9:00A5
+Stream Deck Mini | 6d | https://www.elgato.com/de/de/p/stream-deck-mini | 0FD9:0063,0FD9:0090 | 59.99 EUR
+Stream Deck Neo | 8d t | https://www.elgato.com/de/de/p/stream-deck-neo | 0FD9:009A | 89.99 EUR
+Stream Deck XL | 32d | https://www.elgato.com/de/de/p/stream-deck-xl | 0FD9:006C,0FD9:008F | 199.99 EUR
+Stream Deck + | 8d 4r t | https://www.elgato.com/de/de/p/stream-deck-plus | 0FD9:0084 | 159.99 EUR
+Stream Deck + XL | 36d 6r t | https://www.elgato.com/de/de/p/stream-deck-plus-xl |  | 349.99 EUR
+Stream Deck Studio | 32d 2r | https://www.elgato.com/de/de/p/stream-deck-studio | 0FD9:00AA | 999.99 EUR
+Stream Deck Pedal | 3p | https://www.elgato.com/de/de/p/stream-deck-pedal | 0FD9:0086 | 69.99 EUR
+Stream Deck (2017) | 15d old | https://www.elgato.com/us/en/s/explore-stream-deck | 0FD9:0060,0FD9:006D
+Stream Deck Modules | 6d/15d/32d | https://www.elgato.com/us/en/s/explore-stream-deck
+Stream Deck Mobile | app | https://www.elgato.com/us/en/s/stream-deck-mobile
+# Mirabox | known | https://mirabox.net/
+Stream Dock 293 (V3) | 15d | https://mirabox.net/products/mirabox-stream-controller-deck-293 | 6603:1014,6603:1005 | 69.99 USD
+Stream Dock 293S | 15d | https://mirabox.net/products/mirabox-293s | 5548:6670 | 59.99 USD
+Stream Dock N1 | 15d 2k 1r | https://mirabox.net/products/mirabox-n1 |  | 69.99 USD
+Stream Dock N3 | 6d 3k 3r | https://mirabox.net/products/mirabox-n3-stream-deck | 6602:1000,6602:1002,6603:1002,6603:1003 | 53.99 USD
+Stream Dock N4 | 10d 4r t | https://mirabox.net/products/mbox-n4 | 6603:1007 | 99.99 USD
+Stream Dock N4 Pro | 10d 4r t | https://mirabox.net/products/mirabox-n4-pro-stream-deck-streamdeck-deck-dock-mini-keyboard-macropad-keypad-creative-visual-desktop-console-stream-desk |  | 129.99 USD
+Stream Dock XL | 32d | https://mirabox.net/products/mirabox-xl |  | 139.99 USD
+Stream Dock Mini | 6d | https://mirabox.net/products/mirabox-stream-dock-mini |  | 39.99 USD
+H1 Pro | t | https://mirabox.net/products/mirabox-h1-docking-station-with-touch-controller |  | 53.99 USD
+M3 | kb | https://mirabox.net/products/mirabox-m3 |  | 129.99 USD
+K1 Pro | kb 6d | https://mirabox.net/products/mirabox-k1pro-tkl-mechanical-keyboard-with-6-key-lcd-stream-deck-hot-swappable-haimu-red-switches-rgb-backlit-1000hz |  | 89.99 USD
+K1W | kb 6d | https://mirabox.net/products/mirabox-k1w-wireless-mechanical-keyboard-with-6-display-keys |  | 129.99 USD
+# Ajazz | known | https://ajazzbrand.com/collections/desktop-controller
+AKP153E | 15d | https://ajazzbrand.com/products/ajazz-akp153-desk-controller | 0300:1010,0300:3010 | 78.90 USD
+AKP153E Plus | 15d | https://ajazzbrand.com/products/ajazz-akp153e-plus-desktop-controller-console-panel-with-15-programmable-shortcut-keys-detachable-40-non-slip-stand-wired-connection-compatible-with-mac-windows-and-mainstream-live-streaming-software |  | 79.90 USD
+AKP153 / AKP153R | 15d | https://ajazzbrand.com/collections/desktop-controller | 5548:6674,0300:1020,0300:3011
+AKP03E | 6d 3k 3r | https://ajazzbrand.com/products/ajazz-akp03e-desk-controller-programmable-knob-button-multiple-audio-contro-one-click-opening-of-software-webpage | 0300:1002,0300:3002 | 67.90 USD
+AKP03 / AKP03R | 6d 3k 3r | https://ajazzbrand.com/collections/desktop-controller | 0300:1001,0300:1003,0300:3003
+AKP05E | 10d 4r t | https://ajazzbrand.com/products/ajazz-akp05e-desk-controller-all-in-one-streaming-media-controller | 0300:3004,0300:5001 | 119.90 USD
+AKP05E Pro | 10d 4r t | https://ajazzbrand.com/products/ajazz-akpo5e-pro-visual-customization-console |  | 129.80 USD
+AKP815 | 15d | https://ajazzbrand.com/products/ajazz-akp815-keyboard | 5548:6672 | 105.90 USD
+# VSDinside | known | https://vsdinside.com/
+Stream Dock 293V3 | 15d | https://vsdinside.com/products/vsd-inside-293v3 |  | 65.00 USD
+Stream Dock 293S | 15d | https://vsdinside.com/products/vsdinside-stream-dock-293s |  | 59.99 USD
+Stream Dock M18 | 18k | https://vsdinside.com/products/vsd-stream-dock-m18 |  | 54.99 USD
+Stream Dock N1 | 15d 2k 1r | https://vsdinside.com/products/vsd-stream-dock-n1 |  | 69.99 USD
+Stream Dock N3 | 6d 3k 3r | https://vsdinside.com/products/vsd-stream-dock-n3e |  | 55.99 USD
+Stream Dock N4 | 10d 4r t | https://vsdinside.com/products/vsd-stream-dock-n4e |  | 89.00 USD
+Stream Dock N4 Pro | 10d 4r t | https://vsdinside.com/products/vsdinside-stream-dock-n4-pro |  | 119.00 USD
+Stream Dock XL | 32d | https://vsdinside.com/products/vsdinside-stream-dock-xl |  | 159.00 USD
+MagTran M3 | kb | https://vsdinside.com/products/magtran-m3-fully-customizable-transparent-keyboard |  | 129.00 USD
+K1 Pro | kb 6d | https://vsdinside.com/products/vsdinside-k1-pro |  | 79.00 USD
+# Soomfon | known | https://soomfon.com/collections/control-deck
+Stream Controller Classic | 15d | https://soomfon.com/products/soomfon-studio-control-deck-with-15-macro-keys-dashboard | 1500:3003 | 79.99 USD
+Stream Controller SE | 6d 3k 3r | https://soomfon.com/products/soomfon-stream-controller-se-with-6-macro-keys-dashboard-customizable-lcd-buttons-white-%E5%89%AF%E6%9C%AC | 1500:3001 | 69.99 USD
+Stream Controller Plus | 10d 4r t | https://soomfon.com/products/soomfon-stream-controller-plus |  | 129.99 USD
+# Fifine | known | https://fifinemicrophone.com/
+AmpliGame D6 | 15d | https://fifinemicrophone.com/products/fifine-ampligame-d6-stream-deck | 3142:0007,3142:0060 | 55.24+ USD
+AmpliGame D6 Pro | 15k | https://fifinemicrophone.com/products/fifine-ampligame-d6pro-stream-controller-with-15-macro-keys |  | 55.24 USD
+# Redragon | known | https://redragonshop.com/
+Skyrider SS-551 | 6d 3k 3r | https://redragonshop.com/products/ss551-stream-controller | 0200:2000 | 59.99 USD
+SS-552 | 10d 4r t | https://redragonshop.com/products/ss552-stream-controller |  | 109.99 USD
+# Mars Gaming | known | https://marsgaming.eu/en/control-decks/
+MSD-ONE | 15d | https://marsgaming.eu/en/control-decks/msd-one | 0B00:1000,0B00:1005 | 77.90 EUR
+MSD-TWO | 6d 3k 3r | https://marsgaming.eu/en/control-decks/msd-two | 0B00:1001 | 55.50 EUR
+MSD-PRO | 10d 4r t | https://marsgaming.eu/en/control-decks/msd-pro |  | 121.90 EUR
+MSD-NEO | 15d 1r | https://marsgaming.eu/en/control-decks/msd-neo |  | 84.50 EUR
+# Streonor | known | https://streonor.net/
+S15 | 15d | https://streonor.net/ | 1500:3005 | 99.00 USD
+S10 | 10d 4r t | https://streonor.net/
+S6 Mini | 6d 3r | https://streonor.net/
+# Mad Dog, Rise Mode, Womier, Monstargear, TMICE, TreasLin | known | 
+Mad Dog GK150K | 15d | https://maddog.pl/produkty/stream-deck | 0C00:1000
+Mad Dog GK150KN Neo |  | https://maddog.pl/produkty/stream-deck/panel-streamingowy-mad-dog-gk150kn-neo-czarny
+Rise Mode Vision 01 | 15d | https://risemode.com/stream-deck | 0A00:1001
+Womier D15 | 15d | https://womierkeyboard.com/ | 0600:1000
+Monstargear MonstarDeck TS115 | 15d | https://www.monstargears.com/ | 0400:1000
+TMICE Stream Controller | 15d |  | 0500:1001
+TreasLin N3 | 6d 3k 3r |  | 5548:1001
+# Ulanzi | idea | https://www.ulanzi.com/collections/deck
+D200 / D200H | 14d | https://www.ulanzi.com/collections/deck | 2207:0019
+D200X |  | https://www.ulanzi.com/products/d200x-creative-deck |  | 109.99+ USD
+D100H | 1r | https://www.ulanzi.com/products/d100h-dial-creative-controller-i003 |  | 39.99+ USD
+D100N | 1r | https://www.ulanzi.com/products/d100n-dial-mini-desktop-controller |  | 39.99 USD
+# Logitech, Loupedeck, Razer | idea | 
+Logitech MX Creative Console | 9d 2r | https://www.logitech.com/de-de/shop/p/buy-mx-creative-console | 046D:C354
+Loupedeck Live | 12d 6r old | https://loupedeck.com/products/loupedeck-live/ | 2EC2:0004
+Loupedeck Live S | 15d 2r old | https://loupedeck.com/products/loupedeck-live-s/ | 2EC2:0006
+Loupedeck CT | 12d 7r old | https://loupedeck.com/products/loupedeck-ct/ | 2EC2:0003
+Razer Stream Controller | 12d 6r | https://www.razer.com/de-de/pc/content-creation/controllers | 1532:0D06
+Razer Stream Controller X | 15d | https://www.razer.com/de-de/pc/content-creation/controllers | 1532:0D09
+# Mountain, Monogram, X-keys, Blackmagic | idea | 
+Mountain DisplayPad | 12d | https://mountain.gg/keypads/displaypad/
+Monogram Creative Console | mod | https://monogramcc.com/
+X-keys (P.I. Engineering) | mod | https://www.piengineering.com/pages/x-keys
+Blackmagic DaVinci Resolve Keyboards | kb 1r | https://www.blackmagicdesign.com/products/davinciresolve/keyboard
+# TourBox, Contour, XPPen, Huion, Xencelabs | idea | 
+TourBox Elite / Neo / Lite | k r | https://www.tourboxtech.com/en/
+Contour ShuttlePRO v2 | 15k 1r | https://www.contourdesign.com/product/contour-shuttle-pro-v2 |  | 109.00 USD
+Contour ShuttleXpress | 5k 1r | https://www.contourdesign.com/product/contour-shuttle-xpress |  | 64.00 USD
+XPPen ACK05 | 10k 1r | https://www.xp-pen.com/product/ack05-wireless-shortcut-remote.html
+Huion Keydial Mini | k 1r | https://store.huion.com/
+Xencelabs Quick Keys | 8k 1r | https://www.xencelabs.com/products/xencelabs-quick-keys-remote
+# QMK / VIA | known | https://qmk.fm/
+Keychron Q0 | num | https://www.keychron.com/products/keychron-q0-qmk-custom-number-pad |  | 59.99+ USD
+Keychron Q0 Plus | num | https://www.keychron.com/products/keychron-q0-plus-qmk-custom-number-pad |  | 82.99+ USD
+Keychron Q0 Max | num 1r | https://www.keychron.com/products/keychron-q0-max-qmk-custom-number-pad |  | 105.99+ USD
+Keychron Q0 HE | num | https://www.keychron.com/products/keychron-q0-he-qmk-wireless-custom-number-pad |  | 111.99+ USD
+Keychron K0 Max | num 1r | https://www.keychron.com/products/keychron-k0-max-qmk-wireless-custom-number-pad |  | 48.74 USD
+Keychron B0 Max | num 1r | https://www.keychron.com/products/keychron-b0-max-ultra-slim-wireless-number-pad-with-knob |  | 29.99 USD
+Keychron V0 Ultra 8K | num | https://www.keychron.com/products/keychron-v0-ultra-8k-wireless-custom-number-pad |  | 62.99 USD
+Keychron C100 8K | k | https://www.keychron.com/products/keychron-c100-8k-giant-custom-macro-pad |  | 51.99 USD
+Megalodon KB16 (DOIO) | 16k 3r | https://www.keebmonkey.com/products/megalodon-triple-knob-macro-pad |  | 59.00 USD
+DOIO KB15 | 15k 4r | https://www.keebmonkey.com/products/doio-kb15-qmk-via-programmable-keypad-with-4-knobs-and-oled-display |  | 79.00 USD
+Megalodon Dual Layer Knob | k r | https://www.keebmonkey.com/products/megalodon-dual-layer-knob-macro-pad |  | 65.00 USD
+Megalodon Single Knob | k 1r | https://www.keebmonkey.com/products/megalodon-macro-pad-with-a-knob |  | 59.00 USD
+KeebMonkey Bongo Cat | k | https://www.keebmonkey.com/products/keebmonkey-bongo-cat-macro-pad-with-via-auto-detection |  | 15.00 USD
+Work Louder Creator Micro 2 | k r | https://www.worklouder.cc/creator-micro-2
+Adafruit MacroPad RP2040 | 12k 1r | https://www.adafruit.com/product/5128 | 239A:8108 | 49.95 USD
+Pimoroni Keybow 2040 | 16k | https://shop.pimoroni.com/products/keybow-2040 |  | 25.00+ GBP
+Binepad | k | https://binepad.com/collections/macropad |  | 69.90+ USD
+# MIDI | idea | 
+Akai LPD8 MK2 | 8k 8r | https://www.akaipro.com/lpd8-mk2/
+Korg nanoKONTROL2 | k r | https://www.korg.com/us/products/computergear/nanokontrol2/
+Novation Launchpad | k | https://novationmusic.com/launchpad

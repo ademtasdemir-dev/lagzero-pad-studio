@@ -29,7 +29,7 @@ namespace PadStudio
             {"led", new[]{"ledmode","ledonoff","ledup","leddown"}} };
 
         string sel = "k1", gest = "short"; bool busy = true; int edit;
-        readonly Dictionary<string, Shape> shapes = new Dictionary<string, Shape>(); readonly Dictionary<string, TextBlock> labels = new Dictionary<string, TextBlock>();
+        readonly Dictionary<string, Shape> shapes = new Dictionary<string, Shape>(); 
         Action stopRec;
         Config C { get { return App.Cfg; } }
         Profile P { get { return C.Profiles[Math.Min(edit, C.Profiles.Count - 1)]; } }
@@ -39,12 +39,14 @@ namespace PadStudio
         {
             InitializeComponent(); edit = App.Effective;
             foreach (var n in L.Names) LangBox.Items.Add(n);
+            var wa = SystemParameters.WorkArea; if (!App.TestMode) { Width = Math.Max(MinWidth, Math.Min(Width, wa.Width - 20)); Height = Math.Max(MinHeight, Math.Min(Height, wa.Height - 20)); }
+            BNew.Content = IconEl("plus", 18, B("Fg")); BCopy.Content = IconEl("copy", 17, B("Fg")); BRen.Content = IconEl("pencil", 17, B("Fg")); BDel.Content = IconEl("trash-2", 17, B("Fg"));
             BuildPad(); Fill(); SaveInfo(); var sv = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) }; sv.Tick += (s, e) => SaveInfo(); sv.Start(); Closed += (s, e) => sv.Stop(); if (!C.PadReady && !App.TestMode && !Link.On && App.PadState != Pad.State.Own) N1.IsChecked = true;
             Action ch = () => { if (edit != App.Effective && !IsActive) edit = App.Effective; Fill(); }; App.Changed += ch;
             Action<string, bool> pe = Flash; App.PadEvent += pe;
             Action im = () => App.UI(LoadThumbs); Link.ImagesChanged += im; if (Link.On) LoadThumbs();
             Closed += (s, e) => { Link.ImagesChanged -= im; App.Changed -= ch; App.PadEvent -= pe; };
-            Closing += (s, e) => { stopRec?.Invoke(); if (!App.Quitting && !App.TestMode) App.Hidden(); };
+            Closing += (s, e) => { stopRec?.Invoke(); };
             Deactivated += (s, e) => stopRec?.Invoke();
         }
 
@@ -58,6 +60,7 @@ namespace PadStudio
                 var f = o as FrameworkElement; var k = f?.Tag as string; if (k == null || !L.D.ContainsKey(k)) continue;
                 if (o is TextBlock t) t.Text = L.T(k); else if (o is ContentControl c) c.Content = L.T(k);
             }
+            BNew.ToolTip = L.T("p_new"); BCopy.ToolTip = L.T("p_copy"); BRen.ToolTip = L.T("p_ren"); BDel.ToolTip = L.T("p_del"); Library();
             Prof.Items.Clear(); foreach (var p in C.Profiles) Prof.Items.Add(p.Name); edit = Math.Min(edit, C.Profiles.Count - 1); Prof.SelectedIndex = edit;
             if (Apps.Text != P.Apps) Apps.Text = P.Apps; Apps.ToolTip = L.T("apps_hint");
             bool pause = App.UserPause || App.GameRunning;
@@ -85,7 +88,7 @@ namespace PadStudio
             Zone("kl", new System.Windows.Shapes.Path { Data = Geometry.Parse("M 34,0 A 78,78 0 0 0 34,110 L 47,99 A 63,63 0 0 1 47,11 Z"), Fill = dark }, 24, 65);
             Zone("kr", new System.Windows.Shapes.Path { Data = Geometry.Parse("M 13,0 A 78,78 0 0 1 13,110 L 0,99 A 63,63 0 0 0 0,11 Z"), Fill = dark }, 189, 65);
             Txt("‹", 28, 102, 22, 24, "Fg"); Txt("›", 210, 102, 22, 24, "Fg");
-            Label("kl", 22, 196, 74); Label("kp", 96, 196, 70); Label("kr", 166, 196, 74);
+            FaceSlot("kl", 22, 194, 70, 34); FaceSlot("kp", 95, 194, 70, 34); FaceSlot("kr", 168, 194, 70, 34);
             // Lautstärke-Schritt: aufklappbar direkt am Knopf
             stepT = new TextBlock { FontSize = 12, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             var chip = new Border { Width = 148, Height = 25, CornerRadius = new CornerRadius(12.5), Background = new SolidColorBrush(Color.FromArgb(0xB8, 0x10, 0x12, 0x17)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 255, 255, 255)), BorderThickness = new Thickness(1), Cursor = Cursors.Hand, Child = stepT }; Put(chip, 56, 233); stepChip = chip;
@@ -99,7 +102,7 @@ namespace PadStudio
             {
                 string id = "k" + (i + 1); double x = 34 + i * 134; art[id] = Art("taste.png", x - 10, 260, 144, 160);
                 Zone(id, new Rectangle { Width = 124, Height = 136, RadiusX = 16, RadiusY = 16, Fill = Brushes.Transparent }, x, 270);
-                Txt((i + 1).ToString(), x, 279, 124, 12); Label(id, x + 14, 292, 96, 14.5, 84);
+                FaceSlot(id, x + 12, 276, 100, 100);
             }
         }
         Border stepChip;
@@ -127,28 +130,28 @@ namespace PadStudio
         void Zone(string id, Shape s, double x, double y)
         {
             s.Stroke = Brushes.Transparent; s.StrokeThickness = 2; s.Cursor = Cursors.Hand; shapes[id] = Put(s, x, y);
-            s.MouseLeftButtonDown += (o, e) => Select(id);
+            s.MouseLeftButtonDown += (o, e) => Select(id); s.MouseRightButtonUp += (o, e) => { Select(id); var m = CtlMenu(id); m.PlacementTarget = s; m.IsOpen = true; e.Handled = true; };
+            DragSource(s, () => "ctl|" + id, null); DropTarget(s, id);
         }
         void Txt(string t, double x, double y, double w, double size, string col = "Dim") { Put(new TextBlock { Text = t, Width = w, TextAlignment = TextAlignment.Center, FontSize = size, Foreground = B(col), IsHitTestVisible = false }, x, y); }
-        void Label(string id, double x, double y, double w, double size = 12, double h = 48)
-        { var t = new TextBlock { TextAlignment = TextAlignment.Center, FontSize = size, FontWeight = FontWeights.SemiBold, VerticalAlignment = h > 60 ? VerticalAlignment.Center : VerticalAlignment.Top, TextTrimming = TextTrimming.CharacterEllipsis }; labels[id] = t; Put(new Grid { Width = w, Height = h, IsHitTestVisible = false, ClipToBounds = true, Children = { t } }, x, y); }
-        void DrawPad() { DrawScreen(); DrawGlow(); stepChip.Visibility = Link.On ? Visibility.Visible : Visibility.Hidden; stepT.Text = string.Format(L.T("vs_chip"), V.VolStep) + "  ▾"; foreach (var id in Pad.Ids) { shapes[id].Stroke = id == sel ? B("RedHi") : Brushes.Transparent; shapes[id].StrokeThickness = id == sel ? 3 : 2; labels[id].Text = App.Describe(P.C(id).Short); labels[id].ToolTip = labels[id].Text; } }
+        void DrawPad() { DrawScreen(); DrawGlow(); stepChip.Visibility = Link.On ? Visibility.Visible : Visibility.Hidden; stepT.Text = string.Format(L.T("vs_chip"), V.VolStep) + "  ▾"; foreach (var id in Pad.Ids) { shapes[id].Stroke = id == hover ? B("Green") : id == sel ? B("RedHi") : Brushes.Transparent; shapes[id].StrokeThickness = id == hover ? 4 : id == sel ? 3 : 2; shapes[id].ToolTip = L.T(id) + ": " + App.Describe(P.C(id).Short); } DrawFaces(); Chips(); if (EdIcon != null) EdIcon.Content = Tile(Cur.Empty ? "plus" : IconOf(Cur), ColOf(Cur.Empty ? "none" : Cur.Type), "", 38); }
         public void Select(string id) { stopRec?.Invoke(); sel = id; if (id == "kl" || id == "kr") { gest = "short"; G0.IsChecked = true; } DrawPad(); Editor(); }
         void Flash(string id, bool d)
         {
-            if (!d) return; var s = shapes[id]; s.Stroke = B("Green"); s.StrokeThickness = 4; Image im; if (art.TryGetValue(id, out im)) ((TranslateTransform)im.RenderTransform).Y = 4;
-            var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) }; t.Tick += (o, e) => { t.Stop(); Image i2; if (art.TryGetValue(id, out i2)) ((TranslateTransform)i2.RenderTransform).Y = 0; DrawPad(); }; t.Start();
+            if (!d) return; var s = shapes[id]; s.Stroke = B("Green"); s.StrokeThickness = 4; Image im; if (art.TryGetValue(id, out im)) ((TranslateTransform)im.RenderTransform).Y = 4; if (id[1] < 'a') ((TranslateTransform)faces[id].RenderTransform).Y = 4;
+            var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) }; t.Tick += (o, e) => { t.Stop(); Image i2; if (art.TryGetValue(id, out i2)) ((TranslateTransform)i2.RenderTransform).Y = 0; ((TranslateTransform)faces[id].RenderTransform).Y = 0; DrawPad(); }; t.Start();
         }
 
         // ---------- Editor ----------
         Act Cur { get { return P.C(sel).Get(gest); } }
         void Store(string type, string val) { P.C(sel).Set(gest, new Act(type, val)); C.Save(); DrawPad(); }
-        TextBlock Cap(string k, double top = 14) { return new TextBlock { Text = L.T(k), Style = (Style)FindResource("D"), Margin = new Thickness(0, top, 0, 5) }; }
+        static readonly HashSet<string> Hints = new HashSet<string> { "disp_label_d", "spot_d", "text_hint", "fk_hint", "fk_hint12", "kb_audio_d", "kb_menu_d", "nohold", "runs_pad", "runs_pc", "runs_part" };
+        TextBlock Cap(string k, double top = 14) { return new TextBlock { Uid = Hints.Contains(k) ? "hint" : "cap", Text = L.T(k), Style = (Style)FindResource("D"), Margin = new Thickness(0, top, 0, 5) }; }
         Button Btn(string k, Action a, bool prim = false) { var b = new Button { Content = L.T(k), Margin = new Thickness(0, 0, 8, 8) }; if (prim) b.Style = (Style)FindResource("Prim"); b.Click += (s, e) => a(); return b; }
         void Editor()
         {
             stopRec?.Invoke(); Ed.Children.Clear(); bool turn = sel == "kl" || sel == "kr";
-            EdTitle.Text = L.T(sel) + "  ·  " + L.T("profile") + " " + P.Name; GestBar.Visibility = turn ? Visibility.Collapsed : Visibility.Visible;
+            EdTitle.Text = L.T(sel) + "  ·  " + P.Name; EdIcon.Content = Tile(Cur.Empty ? "plus" : IconOf(Cur), ColOf(Cur.Empty ? "none" : Cur.Type), "", 38); GestBar.Visibility = turn ? Visibility.Collapsed : Visibility.Visible;
             if (Link.On && sel == "kp" && gest != "short")
             {
                 bool au = gest == "hold"; Ed.Children.Add(KnobBox(au)); if (au ? V.KnobAudio : V.KnobMenu) { Ed.Children.Add(Cap(au ? "kb_audio_d" : "kb_menu_d", 8)); return; }
@@ -235,7 +238,7 @@ namespace PadStudio
             var m = new ContextMenu(); IEnumerable<string> names;
             if (audio) { try { names = Audio.List().Select(x => x.Item1); } catch { names = new string[0]; } }
             else names = Process.GetProcesses().Where(p => { try { return p.MainWindowHandle != IntPtr.Zero && p.MainWindowTitle != ""; } catch { return false; } }).Select(p => p.ProcessName);
-            foreach (var n in names.Distinct().Where(n => n != Process.GetCurrentProcess().ProcessName).OrderBy(n => n)) { var i = new MenuItem { Header = new TextBlock { Text = n, Foreground = Brushes.Black } }; i.Click += (s, e) => pick(n); m.Items.Add(i); }
+            foreach (var n in names.Distinct().Where(n => n != Process.GetCurrentProcess().ProcessName).OrderBy(n => n)) { var i = new MenuItem { Header = new TextBlock { Text = n } }; i.Click += (s, e) => pick(n); m.Items.Add(i); }
             if (m.Items.Count == 0) m.Items.Add(new MenuItem { Header = "–", IsEnabled = false }); m.PlacementTarget = at; m.IsOpen = true;
         }
 
@@ -255,7 +258,7 @@ namespace PadStudio
         }
 
         // ---------- Ereignisse ----------
-        void Nav(object s, RoutedEventArgs e) { if (P3 == null || PK == null || PG == null) return; stopRec?.Invoke(); FrameworkElement[] p = { P0, P1, P2, P3, PD, PL, PK, PG }; RadioButton[] n = { N0, N1, N2, N3, ND, NL, NK, NG }; for (int i = 0; i < 8; i++) p[i].Visibility = n[i] == s ? Visibility.Visible : Visibility.Collapsed; if (s == NK) KeysPage(); if (s == NG) DevPage(); }
+        void Nav(object s, RoutedEventArgs e) { if (P3 == null || PK == null || PG == null || PG.Content == null) return; stopRec?.Invoke(); FrameworkElement[] p = { P0, P1, P2, P3, PD, PL, PK, PG }; RadioButton[] n = { N0, N1, N2, N3, ND, NL, NK, NG }; for (int i = 0; i < 8; i++) p[i].Visibility = n[i] == s ? Visibility.Visible : Visibility.Collapsed; if (s == NK) KeysPage(); if (s == NG) DevPage(); }
         void Gest(object s, RoutedEventArgs e) { gest = s == G1 ? "double" : s == G2 ? "hold" : "short"; if (!busy) Editor(); }
         void Pause_Click(object s, RoutedEventArgs e) { App.TogglePause(); }
         void Prof_Changed(object s, SelectionChangedEventArgs e) { if (busy || Prof.SelectedIndex < 0) return; edit = Prof.SelectedIndex; App.SetActive(edit); }

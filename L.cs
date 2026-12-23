@@ -34,7 +34,7 @@ save_pad | Gespeichert | Kaydedildi | Saved
 vs_chip | Drehschritt: ± {0} % | Ses adımı: ± %{0} | Volume step: ± {0} %
 vs_title | Lautstärke pro Dreh-Schritt | Her çevirme adımında ses | Volume per knob step
 vs_d | Gilt überall, wo Tasten oder Knopf die Lautstärke ändern. 1, 5 und 10 % brauchen Pad Studio im Hintergrund. Ohne das Programm geht es in 2-%-Schritten von Windows, bei 5 und 10 % entsprechend mehrere. | Tuş veya düğmenin sesi değiştirdiği her yerde geçerli. %1, %5 ve %10 için arka planda Pad Studio gerekir. Program yoksa Windows’un %2’lik adımları kullanılır, %5 ve %10’da birkaç adım birden. | Applies wherever keys or knob change the volume. 1, 5 and 10 % need Pad Studio in the background. Without it, Windows’ own 2 % steps are used, several at once for 5 and 10 %.
-nav_dev | Geräte | Cihazlar | Devices
+nav_dev | Hardware | Donanım | Hardware
 d_clock | Uhr & Sensoren | Saat ve sensörler | Clock & sensors
 v_title | Stil der Musik-Anzeige | Müzik göstergesi stili | Music display style
 v_d | Gilt für alle Profile mit Audio-Visualisierung. Die Farbe kommt vom Profil. | Ses görselleştirmeli tüm profiller için geçerli. Renk profilden gelir. | Applies to all profiles with the audio visualiser. The colour comes from the profile.
@@ -84,17 +84,34 @@ mk_noicon | Ohne Symbol | Simgesiz | No icon
 mk_t1 | Text | Yazı | Text
 mk_t2 | Zweite Zeile (freiwillig) | İkinci satır (isteğe bağlı) | Second line (optional)
 dv_title | Welche Geräte kann Pad Studio? | Pad Studio hangi cihazları destekler? | Which devices does Pad Studio support?
-dv_d | Pad Studio soll mit der Zeit mehr Geräte können. Hier siehst du, was heute läuft und was als Nächstes möglich ist. | Pad Studio zamanla daha çok cihaz destekleyecek. Bugün çalışanlar ve sırada olabilecekler burada. | Pad Studio is meant to learn more devices over time. Here you see what works today and what is possible next.
+dv_d | Oben steht, was heute läuft und was an diesem PC steckt. Mit den anderen Geräten arbeitet Pad Studio noch nicht. „Möglich“ heißt: Das USB-Protokoll ist öffentlich beschrieben. „Offen“ heißt: noch nicht geprüft. | Üstte bugün çalışanlar ve bu bilgisayara takılı olanlar var. Pad Studio diğer cihazlarla henüz çalışmıyor. “Mümkün”: USB protokolü herkese açık anlatılmış. “Belirsiz”: henüz incelenmedi. | At the top you see what works today and what is plugged into this PC. Pad Studio does not work with the other devices yet. “Possible” means the USB protocol is publicly documented. “Open” means not checked yet.
+dv_known | Möglich | Mümkün | Possible
+dv_idea | Offen | Belirsiz | Open
+dv_all | Alle Geräte mit Hersteller-Seite | Üretici sayfalarıyla tüm cihazlar | All devices with maker pages
+dv_all_d | {0} Einträge. Tippe zum Suchen, zum Beispiel „Elgato“ oder „32“. | {0} kayıt. Aramak için yaz, örneğin “Elgato” veya “32”. | {0} entries. Type to search, for example “Elgato” or “32”.
+dv_page | Produktseite | Ürün sayfası | Product page
+dv_site | Hersteller-Seite | Üretici sayfası | Maker page
+dv_nolink | keine Hersteller-Seite gefunden | üretici sayfası bulunamadı | no maker page found
+dv_none | Nichts gefunden. | Hiçbir şey bulunamadı. | Nothing found.
+ds_dn | Display-Tasten | ekranlı tuş | display keys
+ds_kn | Tasten | tuş | keys
+ds_k | Tasten | tuşlar | keys
+ds_r1 | Drehknopf | döner düğme | knob
+ds_rn | Drehknöpfe | döner düğme | knobs
+ds_r | Drehknöpfe | döner düğmeler | knobs
+ds_t | Touch-Leiste | dokunmatik şerit | touch strip
+ds_pn | Fußtasten | ayak pedalı | foot pedals
+ds_old | wird nicht mehr hergestellt | artık üretilmiyor | discontinued
+ds_app | App für Handy und Tablet | telefon ve tablet uygulaması | app for phone and tablet
+ds_kb | ganze Tastatur | tam klavye | full keyboard
+ds_mod | Tasten und Regler in vielen Varianten | birçok çeşitte tuş ve kontrol | keys and controls in many versions
+ds_num | programmierbarer Ziffernblock | programlanabilir sayısal tuş takımı | programmable number pad
 dv_ok | Läuft | Çalışıyor | Works
 dv_part | Teilweise | Kısmen | Partly
 dv_plan | Geplant | Planlandı | Planned
 dv_here | angeschlossen | bağlı | connected
 dv_n1 | 3 Tasten, Knopf, Display, LEDs. Mit eigener LAGZERO-Firmware, alle Funktionen. | 3 tuş, düğme, ekran, LED. Kendi LAGZERO yazılımıyla tüm işlevler. | 3 keys, knob, display, LEDs. With its own LAGZERO firmware, all features.
 dv_n2 | Günstige Pads mit 3 bis 16 Tasten und Knöpfen aus derselben Chip-Familie. Heute geht nur das Modell 1189:8890, die anderen brauchen eine Anpassung und ein Testgerät. | Aynı çip ailesinden 3–16 tuşlu ucuz padler. Bugün sadece 1189:8890 çalışır, diğerleri uyarlama ve test cihazı ister. | Cheap pads with 3 to 16 keys and knobs from the same chip family. Today only model 1189:8890 works, the others need adapting and a test device.
-dv_n3 | Tasten mit Display. Das USB-Protokoll ist bekannt, die Firmware bleibt original. | Ekranlı tuşlar. USB protokolü biliniyor, yazılımı orijinal kalır. | Keys with displays. The USB protocol is known, the firmware stays original.
-dv_n4 | 15 Display-Tasten. Es gibt offene Beschreibungen des Protokolls. | 15 ekranlı tuş. Protokolün açık anlatımları var. | 15 display keys. Open descriptions of the protocol exist.
-dv_n5 | 6 Display-Tasten und 3 Knöpfe. Gleiche Familie wie oben. | 6 ekranlı tuş ve 3 düğme. Yukarıdakiyle aynı aile. | 6 display keys and 3 knobs. Same family as above.
-dv_n6 | Offene Tastatur-Firmware für viele Selbstbau-Pads. | Birçok el yapımı pad için açık klavye yazılımı. | Open keyboard firmware for many self-built pads.
 dv_more | Dein Gerät fehlt? | Cihazın yok mu? | Is your device missing?
 dv_more_d | Schreib auf GitHub Name, Foto und USB-Nummer (VID und PID aus dem Geräte-Manager). | GitHub’a adını, fotoğrafını ve USB numarasını yaz (Aygıt Yöneticisi’nden VID ve PID). | Post the name, a photo and the USB number (VID and PID from Device Manager) on GitHub.
 dv_ask | Gerät auf GitHub vorschlagen | GitHub’da cihaz öner | Suggest a device on GitHub
@@ -257,12 +274,11 @@ imp_ok | Sicherung geladen. | Yedek yüklendi. | Backup loaded.
 imp_bad | Diese Datei ist keine gültige Sicherung. | Bu dosya geçerli bir yedek değil. | This file is not a valid backup.
 exp_ok | Sicherung gespeichert. | Yedek kaydedildi. | Backup saved.
 help_h1 | So geht’s | Nasıl çalışır | How it works
-help_1 | 1. Unter „Belegung“ links eine Taste oder den Knopf anklicken.\n2. Rechts wählen: Kurz, Doppelt oder Halten – und was passieren soll.\n3. Unter „Display“ und „LEDs“ stellst du Bilder, Namen, Farben und Effekte ein.\n4. Unten auf „Speichern“ klicken. Das Pad zeigt dann sofort das Profil, das du gerade bearbeitest.\n5. Profil wechseln, Audio-Tasten und alles andere am Pad: siehe „Kürzel“. | 1. „Atamalar“ bölümünde solda bir tuşa veya düğmeye tıkla.\n2. Sağda seç: kısa, çift veya basılı tut – ve ne olacağını.\n3. „Ekran“ ve „LED’ler“ bölümünde resim, ad, renk ve efektleri ayarla.\n4. Altta „Kaydet“e tıkla. Pad hemen düzenlediğin profili gösterir.\n5. Profil değiştirme, müzik tuşları ve pad’deki diğer her şey: „Kısayollar“ sayfasına bak. | 1. Under “Mapping”, click a key or the knob on the left.\n2. On the right choose short, double or hold – and what should happen.\n3. Under “Display” and “LEDs” you set pictures, names, colours and effects.\n4. Click “Save” at the bottom. The pad then shows the profile you are editing right away.\n5. Changing profiles, audio keys and everything else on the pad: see “Shortcuts”.
+help_1 | 1. Unter „Belegung“ eine Aktion von rechts auf eine Taste oder den Knopf ziehen. Oder Taste anklicken, dann Aktion anklicken.\n2. Unten einstellen: Kurz, Doppelt oder Halten und die Einzelheiten.\n3. Tasten kannst du untereinander tauschen, indem du sie aufeinander ziehst. Rechtsklick kopiert, fügt ein oder leert.\n4. Unter „Display“ und „LEDs“ stellst du Bilder, Namen und Farben ein.\n5. Mit „Neu“ (Plus) legst du mehr Profile an, zum Beispiel eins für Chrome. | 1. „Atamalar“ sayfasında sağdaki bir eylemi tuşa veya düğmeye sürükle. Ya da önce tuşa, sonra eyleme tıkla.\n2. Altta ayarla: kısa, çift veya basılı tutma ve ayrıntılar.\n3. Tuşları birbirinin üstüne sürükleyerek yer değiştirebilirsin. Sağ tık kopyalar, yapıştırır veya temizler.\n4. „Ekran“ ve „LED’ler“ sayfasında resim, ad ve renkleri ayarla.\n5. Artı ile yeni profil aç, örneğin Chrome için. | 1. Under “Mapping”, drag an action from the right onto a key or the knob. Or click a key, then an action.\n2. Adjust it below: short, double or hold, and the details.\n3. Swap keys by dragging one onto the other. Right-click copies, pastes or clears.\n4. Under “Display” and “LEDs” you set pictures, names and colours.\n5. Use the plus to add more profiles, for example one for Chrome.
 help_h2 | Gut zu wissen | Bilmekte fayda var | Good to know
 help_2 | • Tasten, Medien, Maus, Profile, Bilder und LED-Effekte laufen im Pad selbst, an jedem PC.\n• Pad Studio muss laufen für: Text einfügen, Programme öffnen, Ton einzelner Programme, Makros mit mehreren Schritten, Musik-Modus und Visualisierung. Die Uhr stellt es einmal, danach läuft sie im Pad weiter, bis das Kabel gezogen wird.\n• Schließt du das Fenster, läuft Pad Studio unten rechts neben der Uhr weiter. | • Tuşlar, medya, fare, profiller, resimler ve LED efektleri pad’in kendisinde, her bilgisayarda çalışır.\n• Şunlar için Pad Studio açık olmalı: metin yazma, program açma, tek program sesi, çok adımlı makrolar, müzik modu ve saat.\n• Pencereyi kapatınca Pad Studio sağ altta, saatin yanında çalışmaya devam eder. | • Keys, media, mouse, profiles, pictures and LED effects run on the pad itself, on any PC.\n• Pad Studio must be running for: inserting text, opening programs, volume of single programs, multi-step macros, music mode and the clock.\n• When you close the window, Pad Studio keeps running next to the clock.
 tray_open | Öffnen | Aç | Open
 tray_exit | Beenden | Çıkış | Quit
-tray_hint | Pad Studio läuft hier weiter. | Pad Studio burada çalışmaya devam ediyor. | Pad Studio keeps running here.
 exit_q | Soll das Pad ohne Pad Studio wieder Alles markieren, Kopieren und Einfügen können? | Pad, Pad Studio olmadan yine tümünü seç, kopyala ve yapıştır yapsın mı? | Should the pad do select all, copy and paste again without Pad Studio?
 exit_yes | Ja, zurückspielen | Evet, geri yükle | Yes, restore
 exit_no | Nein, nur beenden | Hayır, sadece kapat | No, just quit
@@ -433,6 +449,243 @@ s_ledonoff | LEDs | LED | LEDs
 s_ledup | Heller | Parlak | Brighter
 s_leddown | Dunkler | Kısık | Dimmer
 failed | Hat nicht geklappt: | Olmadı: | That did not work:
+tile_empty | Aktion hierher ziehen | Eylemi buraya sürükle | Drag an action here
+apps_short | Automatisch aktiv bei: | Otomatik etkin: | Automatically active in:
+ctx_paste | Einfügen | Yapıştır | Paste
+lb_title | Aktionen | Eylemler | Actions
+lb_hint | Auf eine Taste ziehen oder anklicken. | Tuşa sürükle veya tıkla. | Drag onto a key, or click.
+lb_find | Suchen … | Ara … | Search …
+lb_keys | Tasten und Text | Tuşlar ve metin | Keys and text
+lb_open | Öffnen | Aç | Open
+lb_media | Medien und Lautstärke | Medya ve ses | Media and volume
+lb_mouse | Maus | Fare | Mouse
+lb_sys | Windows und Profile | Windows ve profiller | Windows and profiles
+lb_led | LEDs am Pad | Pad LED’leri | Pad LEDs
+lb_pre | Fertige Kombinationen | Hazır kombinasyonlar | Ready-made shortcuts
+lb_app | Programm, Datei oder Ordner | Program, dosya veya klasör | Program, file or folder
+lb_web | Webseite | Web sitesi | Website
+lb_one | Ein Programm: | Tek program: | One program:
+ds_k1 | Taste | tuş | key
+ds_p1 | Fußtaste | ayak pedalı | foot pedal
+ds_d1 | Display | ekran | display
+ds_lcd | Display | ekran | display
+pr_from | ab {0} | {0} ve üzeri | from {0}
+dv_price | Preise: Hersteller-Shop, geprüft am {0}, ohne Versand und Einfuhr. Sie ändern sich oft. | Fiyatlar: üretici mağazası, kontrol: {0}, kargo ve gümrük hariç. Sık değişir. | Prices: maker’s shop, checked on {0}, without shipping and import costs. They change often.
+hw_mine | Meine Geräte | Cihazlarım | My devices
+hw_buy | Günstige Pads | Uygun pad’ler | Budget pads
+hw_which | Welches Pad habe ich? | Hangi pad bende? | Which pad do I have?
+hw_sd | Stream Deck | Stream Deck | Stream Deck
+hw_kb | Tastaturen | Klavyeler | Keyboards
+hw_all | Alle Geräte | Tüm cihazlar | All devices
+by_title | Günstige Pads | Uygun fiyatlı pad’ler | Budget pads
+by_d | Die Preise habe ich am {0} direkt im Shop nachgesehen, bei eBay.de mit Versand. SikaiCase kommt ohne Versand und Einfuhr dazu. Preise ändern sich, die Knöpfe zeigen dir den aktuellen Stand. Amazon und AliExpress sind nur verlinkt, dort ist kein Preis geprüft. | Fiyatlara {0} tarihinde doğrudan mağazada bakıldı, eBay.de fiyatları kargo dahil. SikaiCase fiyatlarına kargo ve gümrük eklenir. Fiyatlar değişir, düğmeler güncel durumu gösterir. Amazon ve AliExpress sadece bağlantıdır, fiyatları kontrol edilmedi. | Prices were checked directly in the shop on {0}, eBay.de including shipping. SikaiCase is without shipping and import costs. Prices change, the buttons show the current state. Amazon and AliExpress are links only, no price was checked there.
+by_rec | Unsere Empfehlungen | Önerilerimiz | Our picks
+by_all | Alle Bauformen | Tüm modeller | All shapes
+by_r_own | Läuft mit Pad Studio | Pad Studio ile çalışır | Works with Pad Studio
+by_r_cheap | Günstiger Einstieg | Uygun başlangıç | Low-cost start
+by_r_many | Viele Tasten | Çok tuş | Many keys
+by_r_pic | Bilder auf den Tasten | Tuşlarda resim | Pictures on the keys
+by_msd | Shop in der EU. Pad Studio steuert es noch nicht. | AB’de mağaza. Pad Studio henüz desteklemiyor. | Shop in the EU. Pad Studio does not support it yet.
+by_ebay | eBay.de mit Versand | eBay.de kargo dahil | eBay.de incl. shipping
+by_sikai | SikaiCase | SikaiCase | SikaiCase
+by_maker | Beim Hersteller | Üreticide | From the maker
+by_noprice | Kein geprüfter Preis | Kontrol edilmiş fiyat yok | No checked price
+by_small | Oft ein Chip mit freier Firmware | Çoğunda serbest yazılımlı çip | Often a chip with free firmware
+by_big | Oft im Browser belegbar | Çoğu tarayıcıda ayarlanır | Often set up in the browser
+by_own | Nur mit der Nummer 1189:8890 und CH582M | Sadece 1189:8890 ve CH582M ile | Only with number 1189:8890 and CH582M
+by_knob | Regelt meist sofort die Lautstärke | Genelde sesi hemen ayarlar | Usually controls the volume right away
+by_pedal | Für Aufnahme, Schnitt oder Spiele | Kayıt, kurgu veya oyun için | For recording, editing or games
+by_tip | Worauf du achten solltest | Nelere dikkat etmeli | What to look out for
+by_tip_d | • Der Chip steht fast nie im Angebot. Frag den Verkäufer nach der USB-Nummer (VID und PID).\n• „Programmierbar“ heißt nicht, dass eine Software oder Anleitung dabei ist.\n• Gleiches Aussehen bedeutet nicht gleiches Innenleben. Pad Studio prüft das beim Anstecken.\n• Achte auf eine Rückgabe, wenn du unsicher bist. | • Çip ilanda neredeyse hiç yazmaz. Satıcıya USB numarasını (VID ve PID) sor.\n• “Programlanabilir” demek, yazılım veya kılavuz var demek değildir.\n• Aynı görünüm aynı iç yapı demek değildir. Pad Studio takınca kontrol eder.\n• Emin değilsen iade hakkına dikkat et. | • The chip is almost never listed. Ask the seller for the USB number (VID and PID).\n• “Programmable” does not mean that software or a manual is included.\n• The same look does not mean the same inside. Pad Studio checks it when you plug it in.\n• Make sure you can return it if you are unsure.
+wh_title | Was steckt an diesem PC? | Bu bilgisayarda ne takılı? | What is plugged into this PC?
+wh_d | Pad anstecken, Pad Studio liest die USB-Nummer und sucht die passende Software. Es wird nichts verändert. | Pad’i tak, Pad Studio USB numarasını okur ve uygun yazılımı arar. Hiçbir şey değiştirilmez. | Plug in the pad. Pad Studio reads the USB number and looks for matching software. Nothing is changed.
+wh_none | Kein bekanntes Pad gefunden. Steckt es dran, hat es eine Nummer, die hier noch fehlt. | Bilinen bir pad bulunamadı. Takılıysa numarası bu listede yok. | No known pad found. If it is plugged in, its number is not in this list yet.
+wh_scan | Neu suchen | Yeniden ara | Search again
+wh_own | Dein Pad. Läuft mit Pad Studio. | Senin pad’in. Pad Studio ile çalışır. | Your pad. Works with Pad Studio.
+wh_fam | Pad-Familien und freie Software | Pad aileleri ve ücretsiz yazılımlar | Pad families and free software
+wh_fam_d | Diese Programme kommen von anderen Entwicklern. Sie sind frei, aber von uns nicht getestet. | Bu programlar başka geliştiricilere ait. Ücretsizdir ama tarafımızdan denenmedi. | These programs come from other developers. They are free, but not tested by us.
+wh_hand | Nummer von Hand finden | Numarayı elle bulma | Find the number by hand
+wh_hand_d | 1. Rechtsklick auf Start, dann „Geräte-Manager“.\n2. „Tastaturen“ aufklappen. Pad abziehen und anstecken: Der Eintrag, der verschwindet, ist es.\n3. Doppelklick, Reiter „Details“, bei „Eigenschaft“ die „Hardware-IDs“ wählen.\n4. VID_1189&PID_8890 heißt 1189:8890. | 1. Başlat’a sağ tıkla, “Aygıt Yöneticisi”ni seç.\n2. “Klavyeler”i aç. Pad’i çıkarıp tak: kaybolan satır odur.\n3. Çift tıkla, “Ayrıntılar” sekmesinde “Donanım Kimlikleri”ni seç.\n4. VID_1189&PID_8890, 1189:8890 demektir. | 1. Right-click Start, then “Device Manager”.\n2. Open “Keyboards”. Unplug and plug in the pad: the entry that disappears is the one.\n3. Double-click it, tab “Details”, choose “Hardware Ids”.\n4. VID_1189&PID_8890 means 1189:8890.
+wh_warn | Vorsicht bei Links vom Verkäufer | Satıcı bağlantılarına dikkat | Careful with links from the seller
+wh_warn_d | Viele legen nur einen Zettel mit einem Link zu einer ZIP-Datei bei. Wenn du nicht weißt, von wem die Datei kommt, nimm lieber eins der Programme oben. | Çoğu, sadece ZIP dosyasına bağlantı olan bir kâğıt koyar. Dosyanın kimden geldiğini bilmiyorsan yukarıdaki programlardan birini kullan. | Many only include a note with a link to a ZIP file. If you do not know who made the file, use one of the programs above instead.
+fm_small | Kleine Pads mit 3 bis 6 Tasten | 3–6 tuşlu küçük pad’ler | Small pads with 3 to 6 keys
+fm_small_d | Meist mit Chip CH552, dafür gibt es freie Firmware. Vorher prüfen, ob dein Pad in der Liste des Projekts steht. Mit Display und CH582M nimmst du die LAGZERO-Firmware. | Çoğunda CH552 çipi var, onun için serbest yazılım mevcut. Önce pad’inin proje listesinde olup olmadığına bak. Ekranlı ve CH582M’li pad için LAGZERO yazılımını kullan. | Mostly with a CH552 chip, for which free firmware exists. Check first whether your pad is on the project’s list. With a display and CH582M, use the LAGZERO firmware.
+fm_big | Größere Pads, oft mit 2 bis 4 Knöpfen | Büyük pad’ler, çoğu 2–4 düğmeli | Larger pads, often with 2 to 4 knobs
+fm_big_d | Belegen geht direkt im Browser mit Chrome oder Edge, ohne Installation. | Chrome veya Edge ile doğrudan tarayıcıda ayarlanır, kurulum gerekmez. | Can be set up right in the browser with Chrome or Edge, no installation.
+fm_sayo | SayoDevice, oft als Copy-Paste-Tastatur verkauft | SayoDevice, çoğu kopyala-yapıştır klavyesi olarak satılır | SayoDevice, often sold as a copy-paste keyboard
+fm_sayo_d | Die USB-Sprache ist bekannt. Für das Modell O3C mit Display gibt es sogar offene Firmware. | USB dili biliniyor. Ekranlı O3C modeli için açık yazılım bile var. | The USB language is known. For the O3C model with display there is even open firmware.
+fm_vay | Vaydeer mit 9 Tasten | 9 tuşlu Vaydeer | Vaydeer with 9 keys
+fm_vay_d | Freies Programm für Windows und Linux. | Windows ve Linux için ücretsiz program. | Free program for Windows and Linux.
+fm_ped | Fußpedale von PCsensor und iKKEGOL | PCsensor ve iKKEGOL ayak pedalları | Foot pedals by PCsensor and iKKEGOL
+fm_ped_d | Freies Programm, um jedes Pedal zu belegen. | Her pedalı ayarlamak için ücretsiz program. | Free program to set up each pedal.
+fm_deck | Decks mit Display-Tasten von Ajazz, Mirabox, Soomfon und Co. | Ajazz, Mirabox, Soomfon ve benzeri ekranlı deck’ler | Decks with display keys by Ajazz, Mirabox, Soomfon and others
+fm_deck_d | Laufen mit der Software des Herstellers oder mit OpenDeck und dem passenden Zusatz. | Üreticinin yazılımıyla veya OpenDeck ve uygun eklentiyle çalışır. | Work with the maker’s software, or with OpenDeck and the matching add-on.
+fm_elg | Elgato Stream Deck | Elgato Stream Deck | Elgato Stream Deck
+fm_elg_d | Läuft mit der kostenlosen Software von Elgato. Alles dazu steht im Reiter „Stream Deck“. | Elgato’nun ücretsiz yazılımıyla çalışır. Ayrıntılar “Stream Deck” sekmesinde. | Works with Elgato’s free software. Everything about it is in the “Stream Deck” tab.
+fm_boot | Pad im Lademodus | Pad yükleme modunda | Pad in loading mode
+fm_boot_d | Das Pad wartet auf neue Firmware. Abziehen und neu anstecken, dann ist es meist wieder normal. | Pad yeni yazılım bekliyor. Çıkarıp yeniden tak, genelde normale döner. | The pad is waiting for new firmware. Unplug and plug it in again, then it is usually back to normal.
+sd_found | Du hast ein Stream Deck | Bir Stream Deck’in var | You have a Stream Deck
+sd_found_d | Im Ratgeber steht, was alles damit geht und wie du es Schritt für Schritt einrichtest. | Rehberde neler yapılabildiği ve adım adım kurulum anlatılıyor. | The guide shows what it can do and how to set it up step by step.
+sd_go | Zum Ratgeber | Rehbere git | Open the guide
+sd_title | Stream Deck: alles, was damit geht | Stream Deck: yapabileceğin her şey | Stream Deck: everything it can do
+sd_intro | Ein Stream Deck hat Tasten mit kleinen Bildschirmen. Jede Taste zeigt ein Bild und startet, was du willst. Trotz des Namens musst du nicht streamen: Es hilft genauso beim Lernen, im Büro und beim Spielen. | Stream Deck’in tuşlarında küçük ekranlar vardır. Her tuş bir resim gösterir ve istediğin işi başlatır. Adına rağmen yayın yapman gerekmez: ders, ofis ve oyunda da işe yarar. | A Stream Deck has keys with small screens. Each key shows a picture and starts whatever you want. Despite the name you do not need to stream: it helps just as much with studying, office work and gaming.
+sd_on | An diesem PC angeschlossen | Bu bilgisayara bağlı | Connected to this PC
+sd_dl | Kostenlose Elgato-Software | Ücretsiz Elgato yazılımı | Free Elgato software
+sd_mk | Marketplace mit Plugins und Icons | Eklenti ve simge mağazası | Marketplace with plugins and icons
+sd_help | Hilfe von Elgato | Elgato yardım | Elgato help
+sd_can | Was ist alles möglich? | Neler mümkün? | What is possible?
+sc1 | Öffnen | Açma | Open things
+sc1_d | Programme, Dateien, Ordner und Webseiten mit einem Druck. | Program, dosya, klasör ve web siteleri tek tuşla. | Programs, files, folders and websites with one press.
+sc2 | Tastenkürzel | Kısayollar | Shortcuts
+sc2_d | Kopieren, Bildschirmausschnitt oder jedes andere Kürzel aus deinen Programmen. | Kopyalama, ekran alıntısı veya programlarındaki her kısayol. | Copy, screen snip or any other shortcut from your programs.
+sc3 | Fertige Texte | Hazır metinler | Ready-made text
+sc3_d | Mail-Antworten, Adresse oder Textbausteine einfügen. Keine Passwörter speichern. | E-posta yanıtı, adres veya hazır metin ekler. Şifre kaydetme. | Insert mail replies, your address or text blocks. Do not store passwords.
+sc4 | Musik und Ton | Müzik ve ses | Music and sound
+sc4_d | Play, Pause, Titel und Lautstärke. Dazu eigene Klänge als Soundboard. | Oynat, duraklat, parça ve ses. Ayrıca kendi seslerinle soundboard. | Play, pause, tracks and volume. Plus your own sounds as a soundboard.
+sc5 | Aufnehmen und Streamen | Kayıt ve yayın | Recording and streaming
+sc5_d | Szenen in OBS wechseln, Aufnahme starten, live gehen. Mit Plugin. | OBS’te sahne değiştir, kaydı başlat, yayına gir. Eklentiyle. | Switch scenes in OBS, start recording, go live. With a plugin.
+sc6 | Chat und Besprechungen | Sohbet ve toplantılar | Chat and meetings
+sc6_d | Mikrofon und Kamera in Discord, Teams oder Zoom schalten. Mit Plugin oder Kürzel. | Discord, Teams veya Zoom’da mikrofon ve kamera. Eklenti veya kısayolla. | Switch mic and camera in Discord, Teams or Zoom. With a plugin or shortcut.
+sc7 | Ganze Abläufe | Tüm iş akışları | Whole routines
+sc7_d | Eine Taste macht mehrere Dinge nacheinander, auch mit Pausen dazwischen. | Bir tuş birkaç işi sırayla yapar, aralarda beklemeyle. | One key does several things in a row, with delays in between.
+sc8 | Ordner und Seiten | Klasörler ve sayfalar | Folders and pages
+sc8_d | Mehr Platz: Eine Taste öffnet eine neue Ebene mit weiteren Tasten. | Daha çok yer: bir tuş yeni tuşlarla dolu bir katman açar. | More room: one key opens a new level with more keys.
+sc9 | Profile je Programm | Programa göre profil | Profiles per program
+sc9_d | Wechselst du das Programm, wechselt auch die Belegung. | Program değişince tuşlar da değişir. | When you switch programs, the layout switches too.
+sc10 | Licht und Zuhause | Işık ve ev | Lights and home
+sc10_d | Lampen und Smart-Home-Geräte schalten, wenn es für die Marke ein Plugin gibt. | Markanın eklentisi varsa lamba ve akıllı ev cihazlarını yönetir. | Switch lamps and smart home devices if there is a plugin for the brand.
+sc11 | PC-Werte | Bilgisayar değerleri | PC readings
+sc11_d | Temperatur und Auslastung direkt auf einer Taste. Mit Plugin. | Sıcaklık ve yük doğrudan tuşta. Eklentiyle. | Temperature and load right on a key. With a plugin.
+sc12 | Zeit im Blick | Zaman takibi | Keep track of time
+sc12_d | Uhr und Timer auf der Taste, zum Beispiel für Lernpausen. | Tuşta saat ve zamanlayıcı, örneğin ders molaları için. | Clock and timer on a key, for example for study breaks.
+sd_steps | So gehst du vor | Nasıl ilerlersin | How to go about it
+sd_steps_d | In etwa dieser Reihenfolge klappt es am leichtesten. Die Namen gelten für die deutsche Elgato-Software 8. | En kolayı bu sırayla ilerlemek. Adlar İngilizce Elgato yazılımına göredir. | This order works best. Names are those of the Elgato software 8.
+ss1 | Anschließen | Bağla | Plug it in
+ss1_d | Am besten direkt an den PC. Ein USB-Hub ohne Netzteil macht öfter Probleme. | En iyisi doğrudan bilgisayara. Güç adaptörsüz USB hub sorun çıkarabilir. | Best directly into the PC. A USB hub without its own power often causes trouble.
+ss2 | Elgato-Software installieren | Elgato yazılımını kur | Install the Elgato software
+ss2_d | Sie ist kostenlos. Danach zeigt das Fenster dein Deck, rechts stehen die Aktionen. | Ücretsizdir. Sonra pencerede deck’in, sağda eylemler görünür. | It is free. The window then shows your deck, with the actions on the right.
+ss3 | Erste Taste belegen | İlk tuşu ayarla | Set up the first key
+ss3_d | Zieh „Programm öffnen“ von rechts auf eine Taste und wähle unten das Programm. Fertig, gleich drücken. | Sağdan “Open Application”ı bir tuşa sürükle, altta programı seç. Hazır, hemen bas. | Drag “Open Application” from the right onto a key and pick the program below. Done, press it.
+ss4 | Aussehen anpassen | Görünümü ayarla | Change the look
+ss4_d | Unten den Titel eintippen. Ein Klick auf das Bild der Taste lässt dich ein eigenes Icon wählen. | Alta başlığı yaz. Tuşun resmine tıklayınca kendi simgeni seçebilirsin. | Type the title below. Click the picture of the key to choose your own icon.
+ss5 | Klein anfangen | Küçük başla | Start small
+ss5_d | Belege zuerst nur, was du jeden Tag brauchst. Erst wenn die Seite voll ist, kommen Ordner und Seiten dazu. | Önce sadece her gün gerekenleri koy. Sayfa dolunca klasör ve sayfa ekle. | First add only what you need every day. Once the page is full, add folders and pages.
+ss6 | Mehr aus einer Taste holen | Bir tuştan daha fazlası | Get more out of one key
+ss6_d | „Multi-Aktion“ startet mehrere Dinge nacheinander. „Key Logic“ gibt einer Taste drei Belegungen: drücken, doppelt drücken, halten. | “Multi Action” birkaç işi sırayla başlatır. “Key Logic” bir tuşa üç görev verir: bas, çift bas, basılı tut. | “Multi Action” starts several things in a row. “Key Logic” gives one key three jobs: press, double press, hold.
+ss7 | Profile automatisch wechseln | Profilleri otomatik değiştir | Switch profiles automatically
+ss7_d | Zahnrad, „Profile“, Profil wählen, Programm zuweisen. Das wechselt nur, wenn das Stream-Deck-Fenster geschlossen oder minimiert ist. Bei Apps aus dem Microsoft Store klappt es oft nicht. | Dişli simgesi, “Profiles”, profili seç, programı ata. Sadece Stream Deck penceresi küçültülmüş veya kapalıyken değişir. Microsoft Store uygulamalarında çoğu zaman çalışmaz. | Gear icon, “Profiles”, choose a profile, assign a program. It only switches while the Stream Deck window is minimised or closed. It often does not work with Microsoft Store apps.
+ss8 | Sichern | Yedekle | Back it up
+ss8_d | In den Einstellungen unter „Profile“ gibt es eine Sicherung für alle Profile. Mach sie vor jedem großen Umbau. | Ayarlarda “Profiles” altında tüm profiller için yedek var. Her büyük değişiklikten önce al. | In the settings under “Profiles” you can back up all profiles. Do it before every big change.
+sd_plans | Drei fertige Belegungen als Idee | Fikir için üç hazır düzen | Three ready layouts as ideas
+sd_plans_d | Klick auf eine Taste, dann steht rechts, wie du sie in der Elgato-Software einrichtest. | Bir tuşa tıkla, sağda Elgato yazılımında nasıl ayarlanacağı yazar. | Click a key and the right side tells you how to set it up in the Elgato software.
+sd_p0 | Alltag | Günlük | Everyday
+sd_p1 | Aufnehmen und Streamen | Kayıt ve yayın | Recording and streaming
+sd_p2 | Lernen und Büro | Ders ve ofis | Study and office
+sd_click | Klick links auf eine Taste. | Solda bir tuşa tıkla. | Click a key on the left.
+sd_action | Aktion: | Eylem: | Action:
+sp_browser | Browser | Tarayıcı | Browser
+sp_mail | Mail | E-posta | Mail
+sp_cal | Kalender | Takvim | Calendar
+sp_files | Dateien | Dosyalar | Files
+sp_calc | Rechner | Hesap | Calculator
+sp_snip | Ausschnitt | Alıntı | Snip
+sp_sleep | Ruhezustand | Uyku | Sleep
+sp_play | Play / Pause | Oynat / dur | Play / pause
+sp_s1 | Szene PC | PC sahnesi | PC scene
+sp_s2 | Szene Kamera | Kamera sahnesi | Camera scene
+sp_break | Pausenbild | Mola ekranı | Break screen
+sp_rec | Aufnahme | Kayıt | Record
+sp_live | Live gehen | Yayına gir | Go live
+sp_mic | Mikro | Mikrofon | Mic
+sp_cam | Kamera | Kamera | Camera
+sp_cheer | Jubel | Alkış | Cheer
+sp_fail | Fail-Ton | Hata sesi | Fail sound
+sp_timer | Timer | Süre | Timer
+sp_chat | Chat | Sohbet | Chat
+sp_clip | Clip speichern | Klip kaydet | Save clip
+sp_light | Licht | Işık | Light
+sp_start | Alles starten | Hepsini başlat | Start all
+sp_docs | Unterlagen | Belgeler | Documents
+sp_learn | Lernseite | Ders sitesi | Study site
+sp_notes | Notizen | Notlar | Notes
+sp_focus | 25 Minuten | 25 dakika | 25 minutes
+sp_block | Text-Baustein | Hazır metin | Text block
+sp_addr | Meine Mail-Adresse | E-posta adresim | My mail address
+sp_dict | Diktieren | Dikte | Dictate
+sp_trans | Übersetzer | Çevirmen | Translator
+sp_print | Drucken | Yazdır | Print
+sp_meet | Meeting | Toplantı | Meeting
+sp_logic | Kopieren / Einfügen | Kopyala / yapıştır | Copy / paste
+sp_work | Arbeit starten | İşe başla | Start work
+sp_prof | Anderes Profil | Başka profil | Other profile
+sp_more | Mehr | Daha fazla | More
+sh_app | Programm öffnen | Open Application | Open Application
+sh_app_d | 1. Aktion auf die Taste ziehen.\n2. Unten das Programm aus der Liste wählen.\nDas Icon des Programms erscheint von selbst. | 1. Eylemi tuşa sürükle.\n2. Altta listeden programı seç.\nProgramın simgesi kendiliğinden gelir. | 1. Drag the action onto the key.\n2. Pick the program from the list below.\nThe program’s icon appears by itself.
+sh_open | Öffnen | Open | Open
+sh_open_d | 1. Aktion auf die Taste ziehen.\n2. Unten Datei oder Ordner wählen.\nGut für den Ordner, in dem du gerade am meisten arbeitest. | 1. Eylemi tuşa sürükle.\n2. Altta dosya veya klasörü seç.\nEn çok çalıştığın klasör için ideal. | 1. Drag the action onto the key.\n2. Choose a file or folder below.\nGood for the folder you work in most.
+sh_web | Webseite | Website | Website
+sh_web_d | 1. Aktion auf die Taste ziehen.\n2. Unten die Adresse einfügen, am besten aus dem Browser kopiert. | 1. Eylemi tuşa sürükle.\n2. Alta adresi yapıştır, en iyisi tarayıcıdan kopyala. | 1. Drag the action onto the key.\n2. Paste the address below, best copied from the browser.
+sh_key | Hotkey | Hotkey | Hotkey
+sh_key_d | 1. Aktion auf die Taste ziehen.\n2. Unten ins Feld klicken und das Kürzel einmal drücken.\nBeispiele: Strg+C kopiert, Win+Umschalt+S macht einen Ausschnitt, Win+H startet das Windows-Diktat, Strg+P druckt. | 1. Eylemi tuşa sürükle.\n2. Alttaki alana tıkla ve kısayola bir kez bas.\nÖrnekler: Ctrl+C kopyalar, Win+Shift+S alıntı yapar, Win+H Windows diktesini açar, Ctrl+P yazdırır. | 1. Drag the action onto the key.\n2. Click the field below and press the shortcut once.\nExamples: Ctrl+C copies, Win+Shift+S takes a snip, Win+H starts Windows dictation, Ctrl+P prints.
+sh_text | Text | Text | Text
+sh_text_d | 1. Aktion auf die Taste ziehen.\n2. Unten den Text eintragen.\n3. Cursor ins Zielfeld setzen und Taste drücken.\nKeine Passwörter eintragen. | 1. Eylemi tuşa sürükle.\n2. Alta metni yaz.\n3. İmleci hedef alana koy ve tuşa bas.\nŞifre yazma. | 1. Drag the action onto the key.\n2. Enter the text below.\n3. Put the cursor into the target field and press the key.\nDo not enter passwords.
+sh_media | Multimedia | Multimedia | Multimedia
+sh_media_d | 1. Aktion auf die Taste ziehen.\n2. Unten wählen: Wiedergabe, Titel vor oder zurück, lauter, leiser oder stumm. | 1. Eylemi tuşa sürükle.\n2. Altta seç: oynat, sonraki, önceki, ses aç, ses kıs veya sessiz. | 1. Drag the action onto the key.\n2. Choose below: play, next, previous, volume up, volume down or mute.
+sh_sleep | Ruhezustand | Sleep | Sleep
+sh_sleep_d | Schaltet die Anzeige des Stream Decks aus. Die nächste Taste weckt es wieder auf. Der PC bleibt an. | Stream Deck’in ekranını kapatır. Bir sonraki tuş onu uyandırır. Bilgisayar açık kalır. | Turns off the Stream Deck’s screen. The next key wakes it up. The PC stays on.
+sh_sound | Audio abspielen | Play Audio | Play Audio
+sh_sound_d | 1. Aktion aus „Soundboard“ auf die Taste ziehen.\n2. Unten die Tondatei wählen.\nDamit andere sie im Stream hören, muss das Ausgabegerät dort mit aufgenommen werden. | 1. “Soundboard” içinden eylemi tuşa sürükle.\n2. Altta ses dosyasını seç.\nYayında duyulması için çıkış aygıtı da kaydedilmeli. | 1. Drag the action from “Soundboard” onto the key.\n2. Choose the sound file below.\nFor others to hear it in a stream, that output device must be captured too.
+sh_timer | Timer | Timer | Timer
+sh_timer_d | 1. Aktion auf die Taste ziehen.\n2. Unten die Zeit einstellen.\nDie Restzeit läuft direkt auf der Taste. | 1. Eylemi tuşa sürükle.\n2. Altta süreyi ayarla.\nKalan süre doğrudan tuşta görünür. | 1. Drag the action onto the key.\n2. Set the time below.\nThe remaining time runs right on the key.
+sh_plug | Plugin aus dem Marketplace | Marketplace eklentisi | Plugin from the Marketplace
+sh_plug_d | 1. Marketplace öffnen und nach dem Programm oder der Lampe suchen, zum Beispiel OBS.\n2. Installieren. Die neuen Aktionen stehen danach rechts in der Liste.\n3. Auf die Taste ziehen und unten verbinden.\nManche Plugins kosten Geld, der Preis steht vorher dabei. | 1. Marketplace’i aç ve programı veya lambayı ara, örneğin OBS.\n2. Kur. Yeni eylemler sağdaki listede çıkar.\n3. Tuşa sürükle ve altta bağlan.\nBazı eklentiler ücretlidir, fiyatı önceden yazar. | 1. Open the Marketplace and search for the program or lamp, for example OBS.\n2. Install it. The new actions then appear in the list on the right.\n3. Drag one onto the key and connect it below.\nSome plugins cost money, the price is shown beforehand.
+sh_multi | Multi-Aktion | Multi Action | Multi Action
+sh_multi_d | 1. „Multi-Aktion“ auf die Taste ziehen und doppelt anklicken.\n2. Aktionen in der Reihenfolge untereinander ablegen.\n3. Mit „Verzögerung“ wartet der Ablauf, bis ein Programm offen ist.\nTeste jede Aktion erst einzeln. | 1. “Multi Action”ı tuşa sürükle ve çift tıkla.\n2. Eylemleri sırayla alt alta bırak.\n3. “Delay” ile program açılana kadar bekletebilirsin.\nHer eylemi önce tek tek dene. | 1. Drag “Multi Action” onto the key and double-click it.\n2. Drop the actions below each other in order.\n3. “Delay” makes it wait until a program is open.\nTest each action on its own first.
+sh_folder | Ordner erstellen | Create Folder | Create Folder
+sh_folder_d | 1. „Ordner erstellen“ auf die Taste ziehen.\n2. Doppelt anklicken, dann bist du im Ordner und hast neue leere Tasten.\nDie Zurück-Taste ist schon da. | 1. “Create Folder”ı tuşa sürükle.\n2. Çift tıkla, klasöre girersin ve yeni boş tuşların olur.\nGeri tuşu hazırdır. | 1. Drag “Create Folder” onto the key.\n2. Double-click it. You are now in the folder with new empty keys.\nThe back key is already there.
+sh_logic | Key Logic | Key Logic | Key Logic
+sh_logic_d | Eine Taste, drei Belegungen: einmal drücken kopiert, doppelt drücken fügt ein, halten markiert alles. Zieh „Key Logic“ auf die Taste und fülle die drei Felder. | Bir tuş, üç görev: bir kez basınca kopyalar, çift basınca yapıştırır, basılı tutunca tümünü seçer. “Key Logic”i tuşa sürükle ve üç alanı doldur. | One key, three jobs: press copies, double press pastes, hold selects all. Drag “Key Logic” onto the key and fill the three fields.
+sh_prof | Profil wechseln | Switch Profile | Switch Profile
+sh_prof_d | 1. Zuerst oben ein zweites Profil anlegen.\n2. „Profil wechseln“ auf die Taste ziehen und unten das Profil wählen.\nLeg auch im zweiten Profil eine Taste zurück an. | 1. Önce üstte ikinci bir profil oluştur.\n2. “Switch Profile”ı tuşa sürükle ve altta profili seç.\nİkinci profile de bir geri tuşu koy. | 1. First create a second profile at the top.\n2. Drag “Switch Profile” onto the key and choose the profile below.\nAdd a key back in the second profile too.
+sh_page | Nächste Seite | Next Page | Next Page
+sh_page_d | 1. Unter dem Deck mit dem Plus eine neue Seite anlegen.\n2. „Nächste Seite“ auf die Taste ziehen.\nAuf der zweiten Seite kommt „Vorige Seite“ an dieselbe Stelle. | 1. Deck’in altındaki artı ile yeni sayfa aç.\n2. “Next Page”i tuşa sürükle.\nİkinci sayfada aynı yere “Previous Page” koy. | 1. Add a new page with the plus below the deck.\n2. Drag “Next Page” onto the key.\nOn the second page, put “Previous Page” in the same spot.
+sd_models | Welches Modell? | Hangi model? | Which model?
+sd_models_d | Preise im deutschen Elgato-Shop am {0}. Sie ändern sich, dann war es vielleicht gerade ein Angebot. | Almanya Elgato mağazası fiyatları, {0}. Değişebilir, o gün indirim olmuş olabilir. | Prices in the German Elgato shop on {0}. They change, and some may have been on offer.
+sm_15d | Für die meisten die beste Größe. | Çoğu kişi için en iyi boyut. | The best size for most people.
+sm_6d | Zum Reinschnuppern, wenig Platz auf dem Tisch. | Denemek için, masada az yer kaplar. | To try it out, takes little desk space.
+sm_8d | Für Büro und Schule. | Ofis ve okul için. | For office and school.
+sm_32d | Alles auf einen Blick, ohne Ordner. | Klasörsüz, her şey bir bakışta. | Everything at a glance, without folders.
+sm_8dp | Gut für Ton und Licht, weil man drehen kann. | Çevrilebildiği için ses ve ışıkta iyi. | Good for sound and light because you can turn it.
+sm_36d | Für Schnitt und große Studios. | Kurgu ve büyük stüdyolar için. | For editing and big studios.
+sm_32ds | Für feste Studios im Schrank. | Dolaba monte stüdyolar için. | For fixed studio racks.
+sm_3p | Hände bleiben frei. | Ellerin serbest kalır. | Keeps your hands free.
+sd_trouble | Wenn etwas nicht klappt | Bir şey çalışmazsa | If something does not work
+sx1 | Taste reagiert in einem Programm nicht | Tuş bir programda tepki vermiyor | Key does nothing in one program
+sx1_d | Läuft das Programm als Administrator, muss auch die Stream-Deck-Software als Administrator starten. | Program yönetici olarak çalışıyorsa Stream Deck yazılımı da yönetici olarak başlamalı. | If the program runs as administrator, the Stream Deck software must run as administrator too.
+sx2 | Tasten sind schwarz oder zeigen nur das Logo | Tuşlar siyah veya sadece logo var | Keys are black or show only the logo
+sx2_d | Prüfen, ob die Software läuft. Dann anderen USB-Anschluss, direkt am PC, und ein anderes Kabel testen. | Yazılımın çalıştığını kontrol et. Sonra bilgisayarda başka USB girişi ve başka kablo dene. | Check that the software is running. Then try another USB port directly on the PC and another cable.
+sx3 | Profil wechselt nicht von selbst | Profil kendiliğinden değişmiyor | Profile does not switch by itself
+sx3_d | Das Stream-Deck-Fenster schließen oder minimieren. Solange es offen ist, bleibt das Profil stehen. | Stream Deck penceresini kapat veya küçült. Açık kaldıkça profil değişmez. | Close or minimise the Stream Deck window. While it is open, the profile stays.
+sx4 | Zwei Programme wollen das Deck | İki program deck’i istiyor | Two programs want the deck
+sx4_d | Immer nur eins laufen lassen, zum Beispiel Elgato oder OpenDeck. | Her zaman yalnızca birini çalıştır, örneğin Elgato veya OpenDeck. | Run only one at a time, for example Elgato or OpenDeck.
+sx5 | Ein Ablauf bricht mittendrin ab | Akış yarıda kalıyor | A routine stops halfway
+sx5_d | Zwischen die Schritte eine „Verzögerung“ setzen. Programme brauchen oft ein paar Sekunden zum Öffnen. | Adımların arasına “Delay” koy. Programların açılması çoğu zaman birkaç saniye sürer. | Put a “Delay” between the steps. Programs often need a few seconds to open.
+sd_honest | Und Pad Studio? | Peki Pad Studio? | And Pad Studio?
+sd_honest_d | Pad Studio steuert das Stream Deck noch nicht. Beide laufen aber gut nebeneinander: das Deck mit der Elgato-Software, dein Pad mit Pad Studio. | Pad Studio henüz Stream Deck’i yönetmiyor. İkisi yan yana çalışır: deck Elgato yazılımıyla, pad’in Pad Studio ile. | Pad Studio does not control the Stream Deck yet. They work side by side: the deck with the Elgato software, your pad with Pad Studio.
+kt_title | Tastaturen mit Drehregler | Döner düğmeli klavyeler | Keyboards with a knob
+kt_d | Preise beim Hersteller am {0}, ohne Versand und Einfuhr. Achte beim Kauf auf das Tastenlayout deiner Sprache. Pad Studio steuert diese Tastaturen noch nicht. | Üretici fiyatları, {0}, kargo ve gümrük hariç. Alırken kendi dilinin tuş düzenine dikkat et. Pad Studio bu klavyeleri henüz yönetmiyor. | Maker’s prices on {0}, without shipping and import costs. Check for your keyboard layout before buying. Pad Studio does not control these keyboards yet.
+kt_pro | Bestes Bastelgerät: Für Knopf und Display gibt es schon eigene Firmware von Bastlern. | Kurcalamak için en iyisi: düğme ve ekran için topluluk yazılımı var. | Best for tinkering: community firmware for the knob and display already exists.
+kt_rk | Die Version mit Kabel ist ab Werk offen (QMK und VIA). | Kablolu sürüm fabrikadan açık (QMK ve VIA). | The wired version is open from the factory (QMK and VIA).
+kt_via | Belegen im Browser mit VIA, ohne neue Firmware. | VIA ile tarayıcıda ayarlanır, yeni yazılım gerekmez. | Set up in the browser with VIA, no new firmware.
+kt_ak | Freie Firmware nur für die erste Kabel-Version. Neuere haben andere Chips. | Serbest yazılım sadece ilk kablolu sürüm için. Yenilerinde başka çip var. | Free firmware only for the first wired version. Newer ones have other chips.
+kt_fw | Firmware-Projekt | Yazılım projesi | Firmware project
+kt_old | Ältere Billig-Tastaturen | Eski uygun klavyeler | Older budget keyboards
+kt_old_d | Viele Modelle von Redragon, Royal Kludge und Ajazz haben einen Chip von Sonix, für den es offene Firmware gibt. Hersteller tauschen den Chip aber gern mitten in der Serie. Erst die Nummer prüfen, dann aufspielen. | Redragon, Royal Kludge ve Ajazz’ın birçok modelinde açık yazılımı olan Sonix çipi var. Üreticiler çipi seri ortasında değiştirebilir. Önce numarayı kontrol et, sonra yükle. | Many models by Redragon, Royal Kludge and Ajazz have a Sonix chip with open firmware. Makers sometimes swap the chip mid-series. Check the number first, then flash.
+kt_list | Liste passender Modelle | Uygun modeller listesi | List of matching models
+kt_logi | Logitech | Logitech | Logitech
+kt_logi_d | Ein funktionierendes Projekt für eigene Firmware haben wir nicht gefunden. Umbelegen, Licht und Akku gehen aber ohne neue Firmware, weil die Sprache der Geräte (HID++) großteils bekannt ist. | Çalışan bir özel yazılım projesi bulamadık. Ama tuş atama, ışık ve pil yeni yazılım olmadan mümkün, çünkü cihazların dili (HID++) büyük ölçüde biliniyor. | We found no working custom firmware project. Remapping, lighting and battery work without new firmware though, because the devices’ language (HID++) is largely known.
+kt_warn | Vor dem Aufspielen | Yüklemeden önce | Before flashing
+kt_warn_d | Passt die Firmware nicht genau, kann die Tastatur unbrauchbar werden. Die Garantie ist danach meist weg. | Yazılım tam uymuyorsa klavye kullanılamaz hale gelebilir. Garanti genelde biter. | If the firmware does not match exactly, the keyboard can become unusable. The warranty is usually gone afterwards.
 """;
     }
 }
